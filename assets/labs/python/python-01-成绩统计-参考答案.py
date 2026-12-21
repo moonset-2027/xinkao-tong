@@ -1,4 +1,3 @@
-# 参考答案 · Python 操作题（一）· 成绩统计
 scores = [88, 76, 92, 58, 95, 81, 67, 90]
 
 total = sum(scores)

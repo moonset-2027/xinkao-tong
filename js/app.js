@@ -650,8 +650,8 @@
       <div class="lab-callout-copy">
         <span class="kicker">HANDS-ON LAB · 上机操作题</span>
         <h2>真正的操作题：<br>下载素材，动手做。</h2>
-        <p>Python ×${labs.filter((l) => l.kind === 'python').length} · Excel ×${labs.filter((l) => l.kind === 'excel').length} · Access ×${labs.filter((l) => l.kind === 'access').length}。${labs.length} 道完整上机题，每题 10 分、5 个评分点。${PYTHON_LAB_ENABLED ? 'Python 可以在线写代码自动判分；' : 'Python 可以在线编辑、下载到本机运行；'}Excel 和 Access 有真实素材、详细步骤和参考答案。</p>
-        <div class="lab-callout-tags"><span class="badge badge-soft">${icon('code', 13)} Python × 2</span><span class="badge badge-soft">${icon('table', 13)} Excel × 1</span><span class="badge badge-soft">${icon('database', 13)} Access × 1</span><span class="badge badge-soft">${icon('file', 13)} 可下载素材</span></div>
+        <p>Python ×${labs.filter((l) => l.kind === 'python').length} · Excel ×${labs.filter((l) => l.kind === 'excel').length} · Access ×${labs.filter((l) => l.kind === 'access').length}。${labs.length} 道完整上机题，每题 10 分、5 个评分点。${PYTHON_LAB_ENABLED ? 'Python 是程序填空题，可以在线运行判分；' : 'Python 可以在线编辑、下载到本机运行；'}Excel 和 Access 有真实素材、详细步骤和参考答案。</p>
+        <div class="lab-callout-tags"><span class="badge badge-soft">${icon('code', 13)} Python × ${labs.filter((l) => l.kind === 'python').length}</span><span class="badge badge-soft">${icon('table', 13)} Excel × ${labs.filter((l) => l.kind === 'excel').length}</span><span class="badge badge-soft">${icon('database', 13)} Access × ${labs.filter((l) => l.kind === 'access').length}</span><span class="badge badge-soft">${icon('file', 13)} 可下载素材</span></div>
       </div>
       <div class="lab-callout-side">
         <span class="lab-callout-mark" aria-hidden="true">LAB</span>
@@ -1768,7 +1768,7 @@
       <section class="card report-card report-labstrip">
         <div>
           <h2>上机操作题 <small>${labsDone} / ${labs.length} 道已完成</small></h2>
-          <p>Python 2 道、Excel 1 道、Access 1 道。去操作题页写代码、下载素材，在真实软件里练完整流程。</p>
+          <p>Python 20 道、Excel 20 道、Access 20 道。去操作题页做程序填空、下载素材，在真实软件里练完整流程。</p>
         </div>
         <a class="btn btn-sm btn-outline" href="#/labs">去操作题 ${icon('arrowRight', 15)}</a>
       </section>
@@ -1832,7 +1832,7 @@
       </div>
       <section class="card about-usecard" style="margin-top:18px">
         <h2>关于题目与判分</h2>
-        <p style="margin:0;color:var(--ink-soft);font-size:.82rem;line-height:1.9">题库共 ${questions.length} 题（${modules.length} 个知识模块，含单选、判断、多选、填空、排序），另配 ${labs.length} 道完整上机操作题（Python 2、Excel 1、Access 1），全部为本站原创仿真练习，依据公开考试结构与常见教材主干编写，<b>不是官方真题</b>，不承诺命中原题。填空题按“忽略大小写、空格、末尾标点，公式开头可省略 =”判分，并接受有限的标准写法；多选题须全部选对；排序题须完全一致；Python 操作题在浏览器内或本机服务中运行代码，并按 5 个判分点给分。不同版本的软件按钮名称可能略有差异，操作题请以学校使用的版本和考试系统为准。</p>
+        <p style="margin:0;color:var(--ink-soft);font-size:.82rem;line-height:1.9">题库共 ${questions.length} 题（${modules.length} 个知识模块，含单选、判断、多选、填空、排序），另配 ${labs.length} 道完整上机操作题（Python、Excel、Access 各 20 道），全部为本站原创仿真练习，依据公开考试结构与常见教材主干编写，<b>不是官方真题</b>，不承诺命中原题。填空题按“忽略大小写、空格、末尾标点，公式开头可省略 =”判分，并接受有限的标准写法；多选题须全部选对；排序题须完全一致；Python 操作题在浏览器内或本机服务中运行代码，并按 5 个判分点给分。不同版本的软件按钮名称可能略有差异，操作题请以学校使用的版本和考试系统为准。</p>
       </section>
     </div>`;
   }
@@ -1922,6 +1922,9 @@
     if (!lab.solution) return '';
     const s = lab.solution;
     let body = '';
+    if (Array.isArray(s.steps)) {
+      body += `<h3>操作步骤参考</h3><ol class="lab-guide">${s.steps.map((step) => `<li>${fmt(step)}</li>`).join('')}</ol>`;
+    }
     if (Array.isArray(s.formulas)) {
       body += `<h3>公式参考</h3><div class="table-wrap"><table class="cheat-table"><thead><tr><th>单元格 / 项目</th><th>参考公式</th></tr></thead><tbody>${s.formulas.map((f) => `<tr><td>${fmt(f.where)}</td><td><code>${esc(f.formula)}</code></td></tr>`).join('')}</tbody></table></div>`;
     }
@@ -2111,7 +2114,7 @@
         <div>
           <span class="kicker">HANDS-ON LAB · 上机操作题</span>
           <h1>${labs.length} 道题，<br>真刀真枪上机做。</h1>
-          <p>Python 两道、Excel 一道、Access 一道，每题 10 分、5 个评分点。${PYTHON_LAB_ENABLED ? 'Python 可以在网页里直接写代码并自动判分；' : 'Python 可以在网页里编辑并下载代码，到本机 Python 运行；'}Excel 和 Access 下载真实素材，在自己的软件里完成。</p>
+          <p>Python 20 道、Excel 20 道、Access 20 道，每题 10 分、5 个评分点。${PYTHON_LAB_ENABLED ? 'Python 为程序填空，可在网页里补全并自动判分；' : 'Python 为程序填空，可在网页编辑并下载到本机运行；'}Excel 用素材完成合并居中、格式、简单公式、排序筛选或图表；Access 用素材完成导入、主键、字段属性等基础操作。</p>
         </div>
         <div class="page-head-side"><a class="btn btn-outline btn-sm" href="assets/labs/上机操作题任务单.docx" download>${icon('download', 16)} 下载全部任务单</a></div>
       </div>

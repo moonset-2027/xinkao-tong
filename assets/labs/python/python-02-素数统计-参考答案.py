@@ -1,4 +1,3 @@
-# 参考答案 · Python 操作题（二）· 素数统计
 primes = []
 
 for n in range(100, 201):

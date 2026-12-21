@@ -1,6 +1,15 @@
-# 信考通 · Python 操作题（二）· 素数统计
-# 找出 100～200（含 100 和 200）之间的所有素数。
-# 要求：从小到大、每行输出一个素数；最后一行输出：素数个数：<个数>
-# 请补全下面的代码。
+# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。
+primes = []
 
-# TODO：在这里写代码
+for n in ①:
+    is_prime = True
+    for i in ②:
+        if ③:
+            ④
+            break
+    ⑤
+        primes.append(n)
+
+for p in primes:
+    print(p)
+print(f"素数个数：{len(primes)}")
