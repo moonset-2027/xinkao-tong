@@ -1,0 +1,11 @@
+Pyodide 314.0.8 (Python 3.14 / WebAssembly runtime)
+Source: https://github.com/pyodide/pyodide
+npm package: https://www.npmjs.com/package/pyodide/v/314.0.8
+License: Mozilla Public License 2.0 (see LICENSE in this directory)
+
+本目录内的以下文件来自 pyodide npm 包 314.0.8，未修改：
+  pyodide.js, pyodide.asm.mjs, pyodide.asm.wasm, python_stdlib.zip,
+  pyodide-lock.json, README.md, package.json
+
+信考通只新增 js/pyodide-worker.js 作为调用层（不属于 Pyodide 上游代码）；
+页面的 Python 操作题由访客浏览器内部的 WebAssembly 运行时执行，不经过服务器。
