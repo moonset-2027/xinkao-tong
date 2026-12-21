@@ -650,7 +650,7 @@
       <div class="lab-callout-copy">
         <span class="kicker">HANDS-ON LAB · 上机操作题</span>
         <h2>真正的操作题：<br>下载素材，动手做。</h2>
-        <p>Python ×2 · Excel ×1 · Access ×1。四道完整上机题，每题 10 分、5 个评分点。${PYTHON_LAB_ENABLED ? 'Python 可以在线写代码自动判分；' : 'Python 可以在线编辑、下载到本机运行；'}Excel 和 Access 有真实素材、详细步骤和参考答案。</p>
+        <p>Python ×${labs.filter((l) => l.kind === 'python').length} · Excel ×${labs.filter((l) => l.kind === 'excel').length} · Access ×${labs.filter((l) => l.kind === 'access').length}。${labs.length} 道完整上机题，每题 10 分、5 个评分点。${PYTHON_LAB_ENABLED ? 'Python 可以在线写代码自动判分；' : 'Python 可以在线编辑、下载到本机运行；'}Excel 和 Access 有真实素材、详细步骤和参考答案。</p>
         <div class="lab-callout-tags"><span class="badge badge-soft">${icon('code', 13)} Python × 2</span><span class="badge badge-soft">${icon('table', 13)} Excel × 1</span><span class="badge badge-soft">${icon('database', 13)} Access × 1</span><span class="badge badge-soft">${icon('file', 13)} 可下载素材</span></div>
       </div>
       <div class="lab-callout-side">
@@ -832,11 +832,28 @@
     };
     return candidates.slice().sort((a, b) => score(b) - score(a)).slice(0, n);
   }
+  function dailyPick(pool, n, exclude) {
+    const unseen = shuffle(pool.filter((q) => !exclude.has(q.id) && !(state.attempts[q.id] && state.attempts[q.id].total)));
+    const got = unseen.slice(0, n);
+    if (got.length < n) {
+      const restExclude = new Set([...exclude, ...got.map((q) => q.id)]);
+      got.push(...smartPick(pool, n - got.length, restExclude));
+    }
+    return got;
+  }
+  function dailyCapacityDays() {
+    const single = (q) => q.type === 'single' || q.type === 'judge';
+    const fill = (q) => q.type === 'fill' || q.type === 'order';
+    const counts = [];
+    for (const m of modules) counts.push(Math.floor(questions.filter((q) => q.module === m.id && single(q)).length / (m.id === 'python' ? 2 : 1)));
+    for (const mid of ['python', 'excel', 'access']) counts.push(Math.floor(questions.filter((q) => q.module === mid && fill(q)).length / (mid === 'python' ? 2 : 1)));
+    return Math.min(...counts);
+  }
   function buildDailyIds() {
     const used = new Set();
     const picked = [];
     const add = (pool, n) => {
-      const got = smartPick(pool, n, used);
+      const got = dailyPick(pool, n, used);
       got.forEach((q) => { used.add(q.id); picked.push(q.id); });
     };
     const singlePool = questions.filter((q) => q.type === 'single' || q.type === 'judge');
@@ -933,7 +950,7 @@
         <div>
           <span class="kicker">DAILY MIX · 12 题</span>
           <h2>今日一练</h2>
-          <p>8 道单选 + 2 道 Python + 2 道表格 / Access 操作。题量不大，刚好把今天的手感热起来。</p>
+          <p>8 道单选 + 2 道 Python + 2 道表格 / Access 操作。题量不大，刚好把今天的手感热起来。新题优先；题库 ${questions.length} 题，按此结构可组约 <b>${dailyCapacityDays()} 天</b>不重样的每日一练。</p>
           <div class="daily-progress" aria-hidden="true"><i style="width:${Math.min(100, Math.round((today.answered / goal) * 100))}%"></i></div>
           <div class="daily-state">今日已作答 ${today.answered} / ${goal} 题${today.answered >= goal ? ' · 今日目标已达成，想多练也欢迎' : ''}</div>
         </div>
@@ -1265,7 +1282,7 @@
         <div class="info-cell"><b>${icon('timer', 15)} 计时不会停</b><span>中途暂离、刷新或关掉页面，计时仍继续；再次打开可以接着作答。时间到会自动交卷。</span></div>
         <div class="info-cell"><b>${icon('notebook', 15)} 交卷后会做什么</b><span>生成分项成绩和逐题复盘；答错的题自动收进错题本。多选题须全部选对才得分。</span></div>
       </div>
-      <p class="home-source"><span>这是网页仿真卷：操作题用填空、排序练采分点。想真机操作，去“操作题”页下载素材，做 4 道完整上机题。</span><a href="#/labs">去操作题 →</a></p>
+      <p class="home-source"><span>这是网页仿真卷：操作题用填空、排序练采分点。想真机操作，去“操作题”页下载素材，做 ${labs.length} 道完整上机题。</span><a href="#/labs">去操作题 →</a></p>
     </div>`;
   }
 
@@ -1784,7 +1801,7 @@
           <span class="kicker">WHY THIS SITE</span>
           <h2>不是资料越多越好，<br>是每一步都知道为什么。</h2>
           <p>这个网站为江苏高二同学备考信息技术合格考而做。复习主干来自必修《数据与计算》和《信息系统与社会》：Python 程序设计、电子表格、Access 数据库，以及数据编码、网络系统、算法与信息安全等基础选择题。</p>
-          <p>练习不是“做完就算”。选择题和操作题都配了解析；答错自动进错题本，重练答对后移出；两套限时卷按公开题型结构组织，交卷后给你分项得分和逐题复盘。另外备有四道完整上机操作题，可下载真实素材，${PYTHON_LAB_ENABLED ? 'Python 还能直接在线写代码判分。' : 'Python 可以在网页里编辑并下载到本机运行。'}学习记录只保存在你当前浏览器的 localStorage 里。</p>
+          <p>练习不是“做完就算”。选择题和操作题都配了解析；答错自动进错题本，重练答对后移出；两套限时卷按公开题型结构组织，交卷后给你分项得分和逐题复盘。另外备有 ${labs.length} 道完整上机操作题，可下载真实素材，${PYTHON_LAB_ENABLED ? 'Python 还能直接在线写代码判分。' : 'Python 可以在网页里编辑并下载到本机运行。'}学习记录只保存在你当前浏览器的 localStorage 里。</p>
           <div class="about-cta"><a class="btn btn-primary" href="#/practice">去刷一组题 ${icon('arrowRight', 16)}</a><a class="btn btn-outline" href="#/labs">看上机操作题</a><a class="btn btn-outline" href="#/notes">先看速记手册</a></div>
         </div>
         <div class="about-quote">
@@ -1955,6 +1972,7 @@
   function renderLabPythonPanel(lab, ls) {
     const code = labCodeValue(lab, ls);
     const fileMode = location.protocol === 'file:';
+    const engine = lab.pyodideOnly ? 'pyodide' : PYTHON_LAB_ENGINE;
     const busy = ui.labRunBusy === lab.id;
     const runButton = PYTHON_LAB_ENABLED
       ? `<button type="button" class="btn btn-sm btn-primary" data-action="lab-run" data-lab="${lab.id}"${busy ? ' disabled' : ''}>${icon('play', 15)} ${busy ? '运行中…' : '运行并判分'}</button>`
@@ -1963,7 +1981,7 @@
       ? '当前部署未开启在线判分。你仍可编辑 / 复制代码，或下载 .py 素材在本机 Python 运行，再按评分点自检。'
       : fileMode
         ? '当前是直接打开文件，在线判分不可用；请从本地服务打开，或下载 .py 素材在本机运行。'
-        : PYTHON_LAB_ENGINE === 'pyodide'
+        : engine === 'pyodide'
           ? 'Python 会在你的浏览器里运行（WebAssembly），不会上传代码。首次运行需加载约 13 MB 的 Python 环境，公共网络较慢时可能要等几分钟，请保持页面打开；按 Tab 可以缩进 4 个空格。'
           : '代码只在本机运行和判分，不会上传。按 Tab 可以缩进 4 个空格。';
     return `<section class="card lab-workbench">
@@ -2012,7 +2030,7 @@
       return `<div class="page"><div class="centered-note">
         <span class="kicker">LAB NOT FOUND</span>
         <h1 style="margin-top:8px;font-family:var(--serif)">没有找到这道操作题</h1>
-        <p>回操作题中心，四道题都在那里。</p>
+        <p>回操作题中心，所有题都在那里。</p>
         <a class="btn btn-primary" href="#/labs">回操作题中心 ${icon('arrowRight', 16)}</a>
       </div></div>`;
     }
@@ -2092,7 +2110,7 @@
       <div class="page-head">
         <div>
           <span class="kicker">HANDS-ON LAB · 上机操作题</span>
-          <h1>四道题，<br>真刀真枪上机做。</h1>
+          <h1>${labs.length} 道题，<br>真刀真枪上机做。</h1>
           <p>Python 两道、Excel 一道、Access 一道，每题 10 分、5 个评分点。${PYTHON_LAB_ENABLED ? 'Python 可以在网页里直接写代码并自动判分；' : 'Python 可以在网页里编辑并下载代码，到本机 Python 运行；'}Excel 和 Access 下载真实素材，在自己的软件里完成。</p>
         </div>
         <div class="page-head-side"><a class="btn btn-outline btn-sm" href="assets/labs/上机操作题任务单.docx" download>${icon('download', 16)} 下载全部任务单</a></div>
@@ -2104,7 +2122,7 @@
           <div class="lab-overview-bar" aria-hidden="true"><i style="width:${pct}%"></i></div>
           <p>下载素材、动手做、按评分点核对，完成一题就打一个勾。所有记录只保存在这台设备的浏览器里。</p>
         </div>
-        <div class="lab-overview-tip">${icon('info', 15)} <span>每题 10 分<br>共 4 道</span></div>
+        <div class="lab-overview-tip">${icon('info', 15)} <span>每题 10 分<br>共 ${labs.length} 道</span></div>
       </div>
       <div class="lab-grid">${cards}</div>
       <div class="card lab-exam-note">
@@ -2420,7 +2438,30 @@
   function normalizeLabStdout(text) {
     return String(text || '').replace(/\r\n?/g, '\n').normalize('NFKC');
   }
+  function gradePythonByLines(lab, run) {
+    const checks = [];
+    const expected = (Array.isArray(lab.grader?.expected) ? lab.grader.expected : []).map((x) => normalizeLabStdout(x).trim());
+    const labels = Array.isArray(lab.grader?.labels) ? lab.grader.labels : expected;
+    const startedOk = Number(run.exitCode) === 0;
+    const lines = normalizeLabStdout(run.stdout).split('\n').map((line) => line.trim());
+    expected.forEach((want, i) => {
+      const got = lines[i] === undefined ? '' : lines[i];
+      const ok = startedOk && got === want;
+      checks.push({ id: `line-${i + 1}`, label: labels[i] || `输出第 ${i + 1} 行`, passed: ok,
+        detail: !startedOk ? '程序没有正常结束，请查看下方报错信息。' : ok ? `第 ${i + 1} 行输出正确：${want}` : `第 ${i + 1} 行应为：${want}` });
+    });
+    while (checks.length < 5) checks.push({ id: `extra-${checks.length + 1}`, label: `输出检查 ${checks.length + 1}`, passed: false, detail: '缺少检查规则。' });
+    const passedCount = checks.filter((c) => c.passed).length;
+    return {
+      ok: true, taskId: lab.id, engine: 'pyodide', checks: checks.slice(0, 5), passedCount: Math.min(passedCount, 5), total: 5,
+      allPassed: passedCount >= 5, score: Math.min(passedCount, 5) * 2,
+      stdout: String(run.stdout || '').slice(0, 10000), stderr: String(run.stderr || '').slice(0, 5000),
+      exitCode: Number(run.exitCode) || 0, timedOut: false, spawnError: null
+    };
+  }
   function gradePythonInBrowser(taskId, code, run) {
+    const lab = labMap.get(taskId);
+    if (lab && lab.grader && lab.grader.mode === 'lines') return gradePythonByLines(lab, run);
     const checks = [];
     const startedOk = Number(run.exitCode) === 0;
     const lines = normalizeLabStdout(run.stdout).split('\n').map((line) => line.trim()).filter(Boolean);
@@ -2493,8 +2534,9 @@
     ls.lastError = null;
     persist();
 
+    const engine = lab.pyodideOnly ? 'pyodide' : PYTHON_LAB_ENGINE;
     if (location.protocol === 'file:') {
-      ls.lastError = PYTHON_LAB_ENGINE === 'pyodide'
+      ls.lastError = engine === 'pyodide'
         ? '浏览器不允许 file:// 页面加载 WebAssembly Python 工作线程。请通过 https 或本地静态服务器打开，或下载 .py 素材在本机运行。'
         : '在线判分需要通过本地服务打开：双击 start.command，或在项目目录运行 node server.mjs 后再试。';
       persist();
@@ -2510,7 +2552,7 @@
     }
     try {
       let data = null;
-      if (PYTHON_LAB_ENGINE === 'pyodide') {
+      if (engine === 'pyodide') {
         const result = await runPyodideCode(code);
         data = gradePythonInBrowser(labId, code, result);
       } else {
@@ -2537,7 +2579,7 @@
         else ls.completedAt = null;
       }
     } catch (err) {
-      if (PYTHON_LAB_ENGINE === 'pyodide') {
+      if (engine === 'pyodide') {
         ls.lastError = (err && err.message) || '浏览器内 Python 运行失败，请重试或下载素材到本机运行。';
       } else {
         ls.lastError = err && err.name === 'AbortError'
