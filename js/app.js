@@ -1964,7 +1964,7 @@
       : fileMode
         ? '当前是直接打开文件，在线判分不可用；请从本地服务打开，或下载 .py 素材在本机运行。'
         : PYTHON_LAB_ENGINE === 'pyodide'
-          ? 'Python 会在你的浏览器里运行（WebAssembly），不会上传代码。首次运行需加载约 13 MB 的 Python 环境，网络慢时可能要等 1–3 分钟；按 Tab 可以缩进 4 个空格。'
+          ? 'Python 会在你的浏览器里运行（WebAssembly），不会上传代码。首次运行需加载约 13 MB 的 Python 环境，公共网络较慢时可能要等几分钟，请保持页面打开；按 Tab 可以缩进 4 个空格。'
           : '代码只在本机运行和判分，不会上传。按 Tab 可以缩进 4 个空格。';
     return `<section class="card lab-workbench">
       <div class="lab-workbench-head">
@@ -2411,7 +2411,7 @@
       try { worker = getPyodideWorker(); } catch (err) { reject(err); return; }
       const id = ++pyodideSeq;
       const job = { id, resolve, reject, timer: null };
-      job.timer = setTimeout(() => failPyodideJob(job, '加载浏览器内 Python 环境超时（约 13 MB，网络较慢时可能需要几分钟）。请检查网络后重试，或下载 .py 素材到本机运行。'), 300000);
+      job.timer = setTimeout(() => failPyodideJob(job, '加载浏览器内 Python 环境超时（约 13 MB，网络较慢时可能需要几分钟）。请检查网络后重试，或下载 .py 素材到本机运行。'), 600000);
       pyodidePending.set(id, job);
       try { worker.postMessage({ type: 'run', id, code: String(code || '') }); }
       catch (err) { clearTimeout(job.timer); pyodidePending.delete(id); reject(err); }
