@@ -263,13 +263,26 @@
       label: '去练 10 题'
     };
   }
-  function getCountdown() {
-    const now = Date.now();
-    const start = Date.parse(exam.examStart);
-    const end = Date.parse(exam.examEnd);
-    if (now < start) return { phase: 'before', days: Math.max(0, Math.ceil((start - now) / DAY_MS)) };
-    if (now <= end) return { phase: 'during' };
-    return { phase: 'after' };
+  function examWindow(year) {
+    return {
+      year,
+      start: Date.parse(`${year}-01-09T00:00:00+08:00`),
+      endExclusive: Date.parse(`${year}-01-12T00:00:00+08:00`)
+    };
+  }
+  function getCountdown(now = Date.now()) {
+    // 按北京时间取“今年”，避免本机时区不同导致跨年那天算错一年。
+    const shanghaiYear = new Date(now + 8 * 3600000).getUTCFullYear();
+    let window = examWindow(shanghaiYear);
+    if (now >= window.endExclusive) window = examWindow(shanghaiYear + 1);
+    if (now < window.start) {
+      return {
+        phase: 'before',
+        days: Math.max(0, Math.ceil((window.start - now) / DAY_MS)),
+        year: window.year
+      };
+    }
+    return { phase: 'during', year: window.year };
   }
   function getHistoryById(id) { return state.mockHistory.find((h) => h.id === id) || null; }
   function getBestHistory(paperId) {
@@ -605,12 +618,12 @@
     } else if (cd.phase === 'during') {
       countMarkup = `<span class="count-num count-phase">考试进行中</span><span class="count-side"><b>稳住</b>正常发挥</span>`;
       countNote = '考试周';
-    } else {
-      countMarkup = `<span class="count-num count-phase">已结束</span><span class="count-side"><b>辛苦了</b>继续向前</span>`;
-      countNote = '下一程';
     }
+    // 2027 是已有官方公告的考试年；之后的年份按“每年 1 月 9 日”滚动推算，不能冒充官方通知。
+    const official = cd.year === exam.year;
+    const timeNote = official ? '时间来自江苏省教育考试院公开信息' : '按每年 1 月 9 日窗口推算';
     return `<div class="admit-card" aria-label="考试信息卡">
-      <div class="admit-top"><span>2027 · 江苏</span><span>ADMIT CARD</span></div>
+      <div class="admit-top"><span>${cd.year} · 江苏</span><span>ADMIT CARD</span></div>
       <div class="admit-title">信息技术<br><span>合格性考试</span></div>
       <div class="admit-meta">
         <div><label>考试形式</label><b>上机 · 60 分钟</b></div>
@@ -622,9 +635,9 @@
       <div class="admit-count">${countMarkup}</div>
       <div class="admit-bottom">
         <div class="admit-barcode" aria-hidden="true"></div>
-        <div class="admit-id">${countNote}<br>JSDZ / XXK / 27</div>
+        <div class="admit-id">${countNote}<br>JSDZ / XXK / ${String(cd.year).slice(-2)}</div>
       </div>
-      <div class="admit-note"><span>时间来自江苏省教育考试院公开信息</span><span>场次以准考证为准</span></div>
+      <div class="admit-note"><span>${timeNote}</span><span>场次以准考证为准</span></div>
       <div class="stamp" aria-hidden="true">必过<small>GOOD LUCK</small></div>
     </div>`;
   }
@@ -718,7 +731,7 @@
     return `<div class="page home-page">
       <section class="hero">
         <div class="hero-copy">
-          <span class="eyebrow"><span class="eyebrow-dot"></span>2027 江苏 · 高中信息技术 · 合格考</span>
+          <span class="eyebrow"><span class="eyebrow-dot"></span>${cd.year} 江苏 · 高中信息技术 · 合格考</span>
           <h1>把合格考，<br><span class="marker">练成送分题。</span></h1>
           <p class="hero-lead">先把 <strong>Python、表格、Access</strong> 三个主战场练熟，再用整卷模拟找节奏。答错的题自动收进错题本，答对一次就移出——每天 12 题，把会做的变成稳拿的分。</p>
           <div class="hero-actions">
@@ -733,7 +746,7 @@
             ${activeMock ? `<a class="meta-link" href="#/mock/run">模考进行中 · ${esc(activeMock.title)} →</a>` : ''}
           </div>
         </div>
-        <div class="hero-visual">${admitCard(cd)}</div>
+        <div class="hero-visual"><img class="hero-desk-art" src="assets/3d/hero-study-desk-720.webp" srcset="assets/3d/hero-study-desk-720.webp 1x, assets/3d/hero-study-desk-1440.webp 2x" width="720" height="720" alt="" aria-hidden="true" fetchpriority="high">${admitCard(cd)}</div>
       </section>
 
       <section class="stats-band" aria-label="学习数据概览">
@@ -810,7 +823,7 @@
           </aside>
         </div>
         <div class="home-source">
-          <span>官方机考时间：2027 年 1 月 9—11 日，每场 60 分钟。来源：江苏省教育考试院。</span>
+          <span>${cd.year === exam.year ? `官方机考时间：${exam.year} 年 1 月 9—11 日，每场 60 分钟。来源：江苏省教育考试院。` : `${cd.year} 年倒计时按“每年 1 月 9 日”滚动计算；具体安排以江苏省教育考试院公布为准。`}</span>
           <a href="#/about">考试信息与来源 →</a>
         </div>
       </section>
@@ -1777,8 +1790,11 @@
         ${noHistory}
       </section>
       <div class="danger-zone">
-        <p><b>重新开始？</b> 清除后，练习记录、错题本、模考成绩单和未完成的练习都会从本机删除，且无法恢复。</p>
-        <button type="button" class="btn btn-sm btn-danger" data-action="reset-progress">${icon('trash', 15)} 清除本机学习记录</button>
+        <div><p><b>备份或清除学习记录</b> 备份文件保存在下载目录。导入会替换当前浏览器中的记录，请先导出当前记录以免覆盖。</p>
+        <div class="progress-backup-actions"><button type="button" class="btn btn-sm btn-outline" data-action="export-progress">${icon('download', 15)} 导出备份</button>
+        <button type="button" class="btn btn-sm btn-outline" data-action="import-progress">导入备份</button>
+        <button type="button" class="btn btn-sm btn-danger" data-action="reset-progress">${icon('trash', 15)} 清除本机记录</button></div></div>
+        <input id="progress-import-file" type="file" accept=".json,application/json" hidden aria-label="选择信考通学习记录备份文件">
       </div>
     </div>`;
   }
@@ -2021,11 +2037,134 @@
       <div class="selfcheck-foot"><span>已打勾 <b>${count}</b> / 5 项</span><button type="button" class="text-link" data-action="lab-reset-checks" data-lab="${lab.id}">清空自检</button></div>
     </section>`;
   }
+  const EXCEL_AUTO_RULES = {
+    'excel-reading': { formula: '+', threshold: 90 },
+    'excel-environment-quiz': { formula: '+', threshold: 80 },
+    'excel-sports-points': { formula: '+', threshold: 80 },
+    'excel-farm-sale': { formula: '*', threshold: 150 },
+    'excel-reading-checkin': { formula: '/', threshold: 0.9, percent: true }
+  };
+  let excelJsLoadPromise = null;
+  function renderLabExcelChecker(lab, ls) {
+    const rule = EXCEL_AUTO_RULES[lab.id];
+    if (!rule) return `<section class="card excel-auto-card"><div class="lab-section-label"><span class="kicker">LOCAL XLSX CHECK</span><h2>Excel 文件自动验收</h2></div><p>当前题目包含图表要求，暂未纳入自动检查。请按下方原有自评清单记录结果。</p><span class="excel-auto-scope">自动验收暂覆盖 5 道无图表筛选题，图表题仍使用自评。</span></section>`;
+    const result = ls?.excelAutoResult;
+    const items = result?.checks?.map((c) => `<li class="${c.passed ? 'ok' : 'bad'}"><span aria-hidden="true">${c.passed ? '✓' : '×'}</span><div><b>${esc(c.label)}</b><small>${esc(c.detail)}</small></div></li>`).join('') || '';
+    return `<section class="card excel-auto-card" data-excel-auto="${lab.id}">
+      <div class="lab-section-label"><span class="kicker">LOCAL XLSX CHECK</span><h2>Excel 文件自动验收</h2></div>
+      <p>选择你完成后的 .xlsx 文件。文件只在本机浏览器解析，不会上传。${rule.percent ? '包含百分比公式与筛选检查。' : '包含简单公式、排序与筛选检查。'}</p>
+      <div class="excel-auto-controls"><label class="btn btn-sm btn-primary" for="excel-auto-file">${icon('table', 15)} 选择完成的 .xlsx</label><input id="excel-auto-file" data-lab-excel-file="${lab.id}" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"><span class="excel-auto-file-name">${result ? `上次检查：${esc(result.filename)} · ${formatDateTime(result.checkedAt)}` : '支持 .xlsx，最大 5 MB'}</span></div>
+      ${result ? `<div class="excel-auto-result"><div class="excel-auto-score"><b>${result.passedCount} / 5</b><span>自动验收项 · ${result.passedCount * 2} / 10 分</span></div><ul>${items}</ul></div>` : '<p class="excel-auto-empty">尚未选择文件。将检查标题格式、数据区居中与列宽、公式、排序和筛选结果。</p>'}
+      <p class="excel-auto-scope">未覆盖图表类型、标题与数据标签的题目会继续使用下方自评清单。</p>
+    </section>`;
+  }
+  function checkExcelZipBounds(buffer) {
+    const view = new DataView(buffer);
+    const lower = Math.max(0, view.byteLength - 65557);
+    let end = -1;
+    for (let i = view.byteLength - 22; i >= lower; i -= 1) if (view.getUint32(i, true) === 0x06054b50) { end = i; break; }
+    if (end < 0) throw new Error('文件不是有效的 .xlsx 压缩包');
+    const entries = view.getUint16(end + 10, true);
+    let offset = view.getUint32(end + 16, true);
+    const dirSize = view.getUint32(end + 12, true);
+    if (view.getUint16(end + 4, true) || view.getUint16(end + 6, true) || entries > 1000 || dirSize > buffer.byteLength || offset + dirSize > buffer.byteLength) throw new Error('工作簿结构超出安全解析范围');
+    let total = 0;
+    for (let i = 0; i < entries; i += 1) {
+      if (offset + 46 > buffer.byteLength || view.getUint32(offset, true) !== 0x02014b50) throw new Error('工作簿目录损坏，无法安全读取');
+      const flags = view.getUint16(offset + 8, true);
+      const method = view.getUint16(offset + 10, true);
+      const uncompressed = view.getUint32(offset + 24, true);
+      const nameLength = view.getUint16(offset + 28, true);
+      const extraLength = view.getUint16(offset + 30, true);
+      const commentLength = view.getUint16(offset + 32, true);
+      if ((flags & 1) || (method !== 0 && method !== 8) || uncompressed === 0xffffffff || uncompressed > 16 * 1024 * 1024) throw new Error('工作簿包含加密或超大条目，已停止解析');
+      total += uncompressed;
+      if (total > 64 * 1024 * 1024) throw new Error('工作簿解压后超过 64 MB 安全上限');
+      offset += 46 + nameLength + extraLength + commentLength;
+    }
+  }
+  function loadExcelJs() {
+    if (window.ExcelJS) return Promise.resolve(window.ExcelJS);
+    if (!excelJsLoadPromise) excelJsLoadPromise = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'js/vendor/exceljs/exceljs-4.4.0.min.js';
+      script.onload = () => window.ExcelJS ? resolve(window.ExcelJS) : reject(new Error('ExcelJS 本地组件初始化失败'));
+      script.onerror = () => reject(new Error('自动验收组件加载失败，请检查本地文件后重试'));
+      document.head.appendChild(script);
+    });
+    return excelJsLoadPromise;
+  }
+  function excelNumber(cell) {
+    const value = cell?.value;
+    if (typeof value === 'number') return value;
+    return value && typeof value === 'object' && typeof value.result === 'number' ? value.result : null;
+  }
+  function excelFormulaValue(sheet, rowNo, expectedOperator) {
+    const value = sheet.getCell(`E${rowNo}`).value;
+    const formula = value && typeof value === 'object' ? String(value.formula || '').replace(/^=/, '') : '';
+    const match = formula.match(/^\$?([A-Z]{1,3})\$?(\d+)\s*([+*/-])\s*\$?([A-Z]{1,3})\$?(\d+)$/i);
+    if (!match || match[3] !== expectedOperator || Number(match[2]) !== rowNo || Number(match[5]) !== rowNo) return null;
+    const columns = [match[1].toUpperCase(), match[4].toUpperCase()];
+    if (!((columns[0] === 'C' && columns[1] === 'D') || (columns[0] === 'D' && columns[1] === 'C'))) return null;
+    const left = excelNumber(sheet.getCell(`${columns[0]}${rowNo}`));
+    const right = excelNumber(sheet.getCell(`${columns[1]}${rowNo}`));
+    if (left === null || right === null || (expectedOperator === '/' && right === 0)) return null;
+    const computed = expectedOperator === '+' ? left + right : expectedOperator === '*' ? left * right : expectedOperator === '/' ? left / right : left - right;
+    const cached = typeof value.result === 'number' ? value.result : computed;
+    return Math.abs(cached - computed) <= Math.max(1e-8, Math.abs(computed) * 1e-8) ? computed : null;
+  }
+  async function runExcelAutoCheck(input) {
+    const lab = labMap.get(input.dataset.labExcelFile);
+    const file = input.files?.[0];
+    if (!lab || !file) return;
+    const ls = ensureLabState(lab.id);
+    const fail = (message) => { ls.excelAutoResult = { filename: file.name, checkedAt: Date.now(), passedCount: 0, checks: [{ label: '文件读取', passed: false, detail: message }] }; persist(); rerenderKeepScroll(); };
+    if (!file.name.toLowerCase().endsWith('.xlsx') || !file.size) { fail('请选择非空的 .xlsx 工作簿'); return; }
+    if (file.size > 5 * 1024 * 1024) { fail('文件超过 5 MB 上限，未解析'); return; }
+    const label = input.closest('.excel-auto-card')?.querySelector('.excel-auto-controls label');
+    if (label) { label.setAttribute('aria-disabled', 'true'); label.textContent = '正在本机检查…'; }
+    try {
+      const buffer = await file.arrayBuffer();
+      checkExcelZipBounds(buffer);
+      const ExcelJS = await loadExcelJs();
+      const workbook = new ExcelJS.Workbook();
+      await workbook.xlsx.load(buffer);
+      if (workbook.worksheets.length > 10 || workbook.worksheets.some((s) => s.rowCount > 1000 || s.columnCount > 100)) throw new Error('工作簿超过 10 张表或每张 1000 行 × 100 列安全范围');
+      const sheet = workbook.getWorksheet('数据表');
+      if (!sheet) throw new Error('找不到“数据表”工作表，请上传本题的完成工作簿');
+      const rule = EXCEL_AUTO_RULES[lab.id];
+      const merged = sheet.model.merges?.includes('A1:E1') || sheet.model.merges?.includes('a1:e1');
+      const title = sheet.getCell('A1');
+      const fill = String(title.fill?.fgColor?.argb || '').slice(-6).toUpperCase();
+      const titleOk = merged && title.alignment?.horizontal === 'center' && /黑体/.test(title.font?.name || '') && Number(title.font?.size) === 16 && title.font?.bold === true && ['D9EAD3', 'E2F0D9', 'C6E0B4', 'A9D18E'].includes(fill);
+      const checks = [{ label: '标题合并与格式', passed: !!titleOk, detail: titleOk ? 'A1:E1 已合并居中，黑体 16 号加粗并填充浅绿色。' : '检查 A1:E1 合并居中、黑体 16 号加粗与浅绿色填充。' }];
+      let centered = true;
+      for (let row = 2; row <= 14; row += 1) for (let col = 1; col <= 5; col += 1) if (sheet.getCell(row, col).alignment?.horizontal !== 'center') centered = false;
+      const widths = [1, 2, 3, 4, 5].map((col) => sheet.getColumn(col).width || 0);
+      const widthOk = widths[0] >= 7 && widths.slice(1).every((w) => w >= 12);
+      const percentOk = !rule.percent || Array.from({ length: 12 }, (_, i) => sheet.getCell(`E${i + 3}`).numFmt || '').every((n) => /0\.0+%/.test(n));
+      const layoutOk = centered && widthOk && percentOk;
+      checks.push({ label: '数据区居中与列宽', passed: layoutOk, detail: layoutOk ? `A2:E14 已水平居中且列宽合适${rule.percent ? '，E 列为百分比 1 位小数' : ''}。` : `检查 A2:E14 居中、列宽${rule.percent ? '及 E3:E14 百分比 1 位小数' : ''}。` });
+      const computed = Array.from({ length: 12 }, (_, i) => excelFormulaValue(sheet, i + 3, rule.formula));
+      const formulaOk = computed.every((value) => value !== null);
+      checks.push({ label: '公式与计算结果', passed: formulaOk, detail: formulaOk ? 'E3:E14 的每行公式运算符、引用行均正确，按 C、D 数据独立复算一致。' : '检查 E3:E14 是否填满对应的简单公式，并确认引用本行 C、D 数据。' });
+      const sorted = formulaOk && computed.every((value, i) => i === 0 || computed[i - 1] >= value);
+      checks.push({ label: '按结果列降序排序', passed: sorted, detail: sorted ? 'A3:E14 整行数据按 E 列结果从高到低排列。' : '检查整行数据是否按 E 列结果从高到低排序。' });
+      const filterRange = typeof sheet.autoFilter === 'string' ? sheet.autoFilter : sheet.autoFilter?.ref;
+      const rows = Array.from({ length: 12 }, (_, i) => sheet.getRow(i + 3));
+      const filterOk = formulaOk && filterRange === 'A2:E14' && rows.every((row, i) => !!row.hidden === (computed[i] < rule.threshold)) && rows.some((row) => row.hidden);
+      checks.push({ label: '筛选条件与结果', passed: filterOk, detail: filterOk ? `A2:E14 筛选范围正确，隐藏行与 E 列不低于 ${rule.threshold} 的结果相符。` : `检查 A2:E14 筛选范围，并筛选出 E 列不低于 ${rule.threshold} 的行。` });
+      ls.excelAutoResult = { filename: file.name, checkedAt: Date.now(), passedCount: checks.filter((c) => c.passed).length, checks };
+      ls.passed = ls.excelAutoResult.passedCount === 5;
+      ls.completedAt = ls.passed ? (ls.completedAt || Date.now()) : null;
+      persist(); rerenderKeepScroll(); showToast(`自动验收完成：${ls.excelAutoResult.passedCount} / 5 项通过`);
+    } catch (error) { fail(error?.message || '工作簿无法解析，请确认文件完整'); }
+  }
   function renderLabManualPanel(lab, ls) {
     const note = lab.kind === 'excel'
       ? '在 WPS 表格 / Excel 里完成下面 5 项后，逐项打勾。'
       : '在 Access 里完成下面 5 项后，逐项打勾。';
-    return `${renderLabFiles(lab)}${renderLabChecklist(lab, ls, note)}${renderLabSolution(lab)}`;
+    return `${lab.kind === 'excel' ? renderLabExcelChecker(lab, ls) : ''}${renderLabFiles(lab)}${renderLabChecklist(lab, ls, note)}${renderLabSolution(lab)}`;
   }
   function renderLabDetail(labId) {
     const lab = labMap.get(labId);
@@ -2226,6 +2365,7 @@
     renderChrome(route);
     const main = $('#main-content');
     main.innerHTML = html;
+    if (window.XXKOrbit) window.XXKOrbit.mountForRoute(route);
     if (route === 'notes' && ui.notesQuery) filterNotes();
     if (route === 'mock/run') startMockTimer();
     if (options.scrollTop) window.scrollTo(0, 0);
@@ -2321,6 +2461,54 @@
     stopMockTimer();
     go('home', { replace: true });
     showToast('本机学习记录已清除');
+  }
+  function exportProgress() {
+    const payload = {
+      format: 'xinkao-tong-progress',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      state
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `信考通学习记录-${dayKey()}.json`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast('学习记录备份已下载');
+  }
+  async function importProgress(input) {
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file) return;
+    if (file.size > 8 * 1024 * 1024) {
+      showToast('备份文件超过 8 MB，未导入', 'warn');
+      return;
+    }
+    try {
+      const payload = JSON.parse(await file.text());
+      const imported = payload?.state;
+      if (payload?.format !== 'xinkao-tong-progress' || payload.version !== 1 || !imported ||
+          imported.version !== 1 || !imported.attempts || typeof imported.attempts !== 'object' || Array.isArray(imported.attempts) ||
+          !imported.wrong || typeof imported.wrong !== 'object' || Array.isArray(imported.wrong) ||
+          !imported.daily || typeof imported.daily !== 'object' || Array.isArray(imported.daily) ||
+          !Array.isArray(imported.mockHistory) || !imported.labs || typeof imported.labs !== 'object' || Array.isArray(imported.labs) ||
+          !(imported.activePractice === null || typeof imported.activePractice === 'object') ||
+          !(imported.activeMock === null || typeof imported.activeMock === 'object')) {
+        throw new Error('备份格式不正确或版本不支持');
+      }
+      if (JSON.stringify(imported).length > 8 * 1024 * 1024) throw new Error('学习记录超过 8 MB');
+      if (imported.activeMock && !mockMap.has(imported.activeMock.paperId)) imported.activeMock = null;
+      if (imported.activePractice && (!Array.isArray(imported.activePractice.ids) || !imported.activePractice.ids.length)) imported.activePractice = null;
+      state = imported;
+      persist();
+      stopMockTimer();
+      renderRoute({ scrollTop: true });
+      showToast('学习记录已导入到本机浏览器');
+    } catch (error) {
+      showToast(`导入失败：${error.message || '文件无法读取'}`, 'warn');
+    }
   }
   async function copyCode(button) {
     const pre = button.closest('.note-code')?.querySelector('pre');
@@ -2602,6 +2790,8 @@
 
   /* ── 动作表 ──────────────────────────────────────────────────────────── */
   const ACTIONS = {
+    'export-progress': exportProgress,
+    'import-progress': () => $('#progress-import-file')?.click(),
     'start-daily': () => startDaily(),
     'resume-practice': () => { if (state.activePractice) go('practice/run'); else go('practice'); },
     'practice-exit': () => { go('practice'); showToast('进度已暂存，可以稍后继续'); },
@@ -2822,7 +3012,9 @@
   }
   function handleChange(e) {
     const t = e.target;
-    if (t.matches('[data-lab-self-check]')) {
+    if (t.matches('[data-lab-excel-file]')) {
+      runExcelAutoCheck(t);
+    } else if (t.matches('[data-lab-self-check]')) {
       const lab = labMap.get(t.dataset.lab);
       if (!lab || (lab.kind === 'python' && PYTHON_LAB_ENABLED)) return;
       const index = Number(t.dataset.index);
@@ -2836,6 +3028,8 @@
       persist();
       if (all && !wasPassed) showToast('5 个评分点全部打勾，本题标记为已完成');
       rerenderKeepScroll();
+    } else if (t.id === 'progress-import-file') {
+      importProgress(t);
     } else if (t.matches('[data-practice-choice]')) {
       const p = state.activePractice;
       if (!p || p.finished) return;

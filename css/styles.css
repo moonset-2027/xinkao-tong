@@ -256,15 +256,7 @@ strong { font-weight: 750; }
 .hero-meta .meta-link { color: var(--orange-deep); font-weight: 700; }
 .hero-meta .meta-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .hero-visual { position: relative; padding: 10px 4px 14px 0; }
-.hero-visual::before {
-  content: ""; position: absolute; z-index: 0; width: 74%; aspect-ratio: 1; border-radius: 50%;
-  right: -5%; top: 11%; background: var(--lime); opacity: 0.72;
-}
-.hero-visual::after {
-  content: ">>>"; position: absolute; z-index: 0; left: -8px; top: 2px;
-  color: var(--orange); font-family: var(--mono); font-size: 0.9rem; font-weight: 800; letter-spacing: 0.22em;
-  transform: rotate(-8deg);
-}
+.hero-desk-art { position: absolute; z-index: 0; left: -17%; top: -18%; width: 134%; height: 134%; max-width: none; object-fit: contain; pointer-events: none; }
 .admit-card {
   position: relative; z-index: 1; max-width: 414px; margin-left: auto;
   padding: 23px 25px 19px; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 19px;
@@ -870,6 +862,7 @@ details.wrong-item > summary::-webkit-details-marker { display: none; }
 .mock-history-link:hover { color: var(--orange-deep); }
 .report-empty { margin: 5px 0 0; padding: 16px; border: 1px dashed var(--line); border-radius: 10px; color: var(--muted); font-size: 0.75rem; line-height: 1.75; }
 .danger-zone { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-top: 22px; padding: 14px 17px; border: 1px dashed var(--line-strong); border-radius: 12px; }
+.progress-backup-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .danger-zone p { margin: 0; color: var(--muted); font-size: 0.7rem; line-height: 1.65; }
 .btn-danger { color: var(--red); border-color: var(--red); background: var(--paper); box-shadow: 2px 2px 0 var(--red); }
 .btn-danger:hover { box-shadow: 4px 4px 0 var(--red); }
@@ -938,7 +931,6 @@ details.wrong-item > summary::-webkit-details-marker { display: none; }
   .hero { grid-template-columns: 1fr; gap: 26px; padding-top: 26px; }
   .hero h1 { font-size: clamp(3.2rem, 8vw, 5rem); }
   .hero-visual { max-width: 500px; margin: 0 auto; width: 100%; padding-bottom: 20px; }
-  .hero-visual::before { width: 62%; right: 7%; top: 4%; }
   .admit-card { transform: rotate(1.1deg); }
   .home-split { grid-template-columns: 1fr; }
   .rec-card { position: static; }
@@ -998,8 +990,7 @@ details.wrong-item > summary::-webkit-details-marker { display: none; }
   .hero-actions .btn { padding: 11px 15px; font-size: 0.84rem; }
   .hero-meta { margin-top: 18px; font-size: 0.67rem; gap: 6px 9px; }
   .hero-visual { padding: 8px 3px 16px; }
-  .hero-visual::before { width: 69%; right: 4%; top: 3%; opacity: 0.6; }
-  .hero-visual::after { left: 0; top: -1px; font-size: 0.7rem; }
+  .hero-desk-art { left: -10%; top: -11%; width: 120%; height: 120%; }
   .admit-card { padding: 19px 18px 15px; border-radius: 16px; box-shadow: 7px 8px 0 rgba(23, 77, 58, 0.15); transform: rotate(0.8deg); }
   .admit-title { font-size: 1.7rem; margin: 11px 0 12px; }
   .admit-meta { gap: 8px 10px; }
@@ -1359,6 +1350,25 @@ details.wrong-item > summary::-webkit-details-marker { display: none; }
 .selfcheck-item input:checked + .selfcheck-mark { color: var(--paper); background: var(--green); border-color: var(--green); }
 .selfcheck-item input:focus-visible + .selfcheck-mark { outline: 3px solid var(--blue); outline-offset: 2px; }
 .selfcheck-item.is-checked { background: var(--green-soft); border-color: #aec9b8; }
+.excel-auto-card { margin-bottom: 14px; padding: 18px 19px; }
+.excel-auto-card > p { margin: 0 0 10px; color: var(--ink-soft); font-size: .76rem; line-height: 1.7; }
+.excel-auto-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+.excel-auto-controls input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.excel-auto-controls input:focus-visible + .excel-auto-file-name { outline: 3px solid var(--blue); }
+.excel-auto-controls label { cursor: pointer; }
+.excel-auto-controls label[aria-disabled="true"] { opacity: .65; pointer-events: none; }
+.excel-auto-file-name { color: var(--muted); font-size: .7rem; }
+.excel-auto-empty, .excel-auto-scope { display: block; margin: 9px 0 0 !important; color: var(--muted) !important; font-size: .68rem !important; line-height: 1.65 !important; }
+.excel-auto-result { margin-top: 13px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.excel-auto-score { display: flex; align-items: baseline; gap: 9px; margin-bottom: 9px; }
+.excel-auto-score b { color: var(--green); font-family: var(--serif); font-size: 1.45rem; }
+.excel-auto-score span { color: var(--muted); font-size: .68rem; }
+.excel-auto-result ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.excel-auto-result li { display: flex; gap: 8px; color: var(--red); font-size: .71rem; line-height: 1.55; }
+.excel-auto-result li.ok { color: var(--green); }
+.excel-auto-result li span { width: 17px; flex: 0 0 auto; font-weight: 800; }
+.excel-auto-result li b, .excel-auto-result li small { display: block; }
+.excel-auto-result li small { color: var(--ink-soft); font-size: .66rem; }
 .selfcheck-text { flex: 1; color: var(--ink-soft); font-size: 0.78rem; line-height: 1.66; }
 .selfcheck-pts { flex: 0 0 auto; margin-top: 2px; color: var(--muted); font-family: var(--mono); font-size: 0.62rem; }
 .selfcheck-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding-top: 11px; border-top: 1px dashed var(--line); color: var(--ink-soft); font-size: 0.7rem; }
