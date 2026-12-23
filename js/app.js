@@ -1888,16 +1888,16 @@
   function labCheckCount(lab, ls) {
     if (!ls) return 0;
     if (lab.kind === 'python' && PYTHON_LAB_ENABLED) return ls.lastResult ? Number(ls.lastResult.passedCount) || 0 : 0;
-    return (ls.selfChecks || []).filter(Boolean).length;
+    return Math.max((ls.selfChecks || []).filter(Boolean).length, ls.excelAutoResult?.passedCount || 0);
   }
   function labEarnedPoints(lab, ls) {
     if (!ls) return 0;
     if (lab.kind === 'python' && PYTHON_LAB_ENABLED) return ls.lastResult ? Number(ls.lastResult.score) || 0 : 0;
-    return (ls.selfChecks || []).filter(Boolean).length * 2;
+    return labCheckCount(lab, ls) * 2;
   }
   function labInProgress(lab, ls) {
     if (!ls) return false;
-    if (ls.passed) return true;
+    if (ls.passed || ls.excelAutoResult) return true;
     if ((ls.selfChecks || []).some(Boolean)) return true;
     if (lab.kind === 'python') return !!ls.lastResult || !!ls.lastError || (typeof ls.code === 'string' && ls.code !== lab.starterCode);
     return false;
@@ -2037,128 +2037,187 @@
       <div class="selfcheck-foot"><span>已打勾 <b>${count}</b> / 5 项</span><button type="button" class="text-link" data-action="lab-reset-checks" data-lab="${lab.id}">清空自检</button></div>
     </section>`;
   }
-  const EXCEL_AUTO_RULES = {
-    'excel-reading': { formula: '+', threshold: 90 },
-    'excel-environment-quiz': { formula: '+', threshold: 80 },
-    'excel-sports-points': { formula: '+', threshold: 80 },
-    'excel-farm-sale': { formula: '*', threshold: 150 },
-    'excel-reading-checkin': { formula: '/', threshold: 0.9, percent: true }
-  };
-  let excelJsLoadPromise = null;
+  function excelRule(lab) {
+    const formula = lab.solution.formulas[0].formula.match(/^=([CD])3([+*/])([CD])3$/);
+    const finalStep = lab.checkpoints[4];
+    const chart = finalStep.match(/插入(簇状柱形图|折线图|饼图)，标题为“([^”]+)”/);
+    const threshold = finalStep.match(/不低于 ([\d.]+)/);
+    if (!formula || (!chart && !threshold)) throw new Error('本题验收规则无法读取');
+    return {
+      operator: formula[2],
+      firstColumn: formula[1],
+      secondColumn: formula[3],
+      percent: lab.checkpoints[1].includes('百分比'),
+      chart: chart && { label: chart[1], title: chart[2] },
+      threshold: threshold && Number(threshold[1])
+    };
+  }
+  const excelChecksInFlight = new Map();
+  const excelSourceRows = new Map();
+  const excelErrors = new Map();
   function renderLabExcelChecker(lab, ls) {
-    const rule = EXCEL_AUTO_RULES[lab.id];
-    if (!rule) return `<section class="card excel-auto-card"><div class="lab-section-label"><span class="kicker">LOCAL XLSX CHECK</span><h2>Excel 文件自动验收</h2></div><p>当前题目包含图表要求，暂未纳入自动检查。请按下方原有自评清单记录结果。</p><span class="excel-auto-scope">自动验收暂覆盖 5 道无图表筛选题，图表题仍使用自评。</span></section>`;
+    const rule = excelRule(lab);
+    const busy = excelChecksInFlight.has(lab.id);
+    const error = excelErrors.get(lab.id);
     const result = ls?.excelAutoResult;
     const items = result?.checks?.map((c) => `<li class="${c.passed ? 'ok' : 'bad'}"><span aria-hidden="true">${c.passed ? '✓' : '×'}</span><div><b>${esc(c.label)}</b><small>${esc(c.detail)}</small></div></li>`).join('') || '';
     return `<section class="card excel-auto-card" data-excel-auto="${lab.id}">
       <div class="lab-section-label"><span class="kicker">LOCAL XLSX CHECK</span><h2>Excel 文件自动验收</h2></div>
-      <p>选择你完成后的 .xlsx 文件。文件只在本机浏览器解析，不会上传。${rule.percent ? '包含百分比公式与筛选检查。' : '包含简单公式、排序与筛选检查。'}</p>
-      <div class="excel-auto-controls"><label class="btn btn-sm btn-primary" for="excel-auto-file">${icon('table', 15)} 选择完成的 .xlsx</label><input id="excel-auto-file" data-lab-excel-file="${lab.id}" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"><span class="excel-auto-file-name">${result ? `上次检查：${esc(result.filename)} · ${formatDateTime(result.checkedAt)}` : '支持 .xlsx，最大 5 MB'}</span></div>
-      ${result ? `<div class="excel-auto-result"><div class="excel-auto-score"><b>${result.passedCount} / 5</b><span>自动验收项 · ${result.passedCount * 2} / 10 分</span></div><ul>${items}</ul></div>` : '<p class="excel-auto-empty">尚未选择文件。将检查标题格式、数据区居中与列宽、公式、排序和筛选结果。</p>'}
-      <p class="excel-auto-scope">未覆盖图表类型、标题与数据标签的题目会继续使用下方自评清单。</p>
+      <p>选择你完成后的 .xlsx 文件。文件在浏览器中解析。第五项检查${rule.chart ? rule.chart.label : '筛选条件与可见记录'}。</p>
+      <div class="excel-auto-controls"><label class="btn btn-sm btn-primary" for="excel-auto-file" aria-disabled="${busy}">${icon('table', 15)} ${busy ? '正在检查…' : '选择完成的 .xlsx'}</label><input id="excel-auto-file" data-lab-excel-file="${lab.id}" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"${busy ? ' disabled' : ''}><span class="excel-auto-file-name">${result ? `上次检查：${esc(result.filename)} · ${formatDateTime(result.checkedAt)}` : '支持 .xlsx，最大 5 MB'}</span></div>
+      ${error ? `<p class="excel-auto-error" role="alert">${esc(error)}</p>` : ''}
+      ${result ? `<div class="excel-auto-result" role="status"><div class="excel-auto-score"><b>${result.passedCount} / 5</b><span>自动验收项 · ${result.passedCount * 2} / 10 分</span></div><ul>${items}</ul></div>` : '<p class="excel-auto-empty">尚未选择文件。将检查标题格式、数据区居中与列宽、公式、排序及本题规定的图表或筛选。</p>'}
     </section>`;
-  }
-  function checkExcelZipBounds(buffer) {
-    const view = new DataView(buffer);
-    const lower = Math.max(0, view.byteLength - 65557);
-    let end = -1;
-    for (let i = view.byteLength - 22; i >= lower; i -= 1) if (view.getUint32(i, true) === 0x06054b50) { end = i; break; }
-    if (end < 0) throw new Error('文件不是有效的 .xlsx 压缩包');
-    const entries = view.getUint16(end + 10, true);
-    let offset = view.getUint32(end + 16, true);
-    const dirSize = view.getUint32(end + 12, true);
-    if (view.getUint16(end + 4, true) || view.getUint16(end + 6, true) || entries > 1000 || dirSize > buffer.byteLength || offset + dirSize > buffer.byteLength) throw new Error('工作簿结构超出安全解析范围');
-    let total = 0;
-    for (let i = 0; i < entries; i += 1) {
-      if (offset + 46 > buffer.byteLength || view.getUint32(offset, true) !== 0x02014b50) throw new Error('工作簿目录损坏，无法安全读取');
-      const flags = view.getUint16(offset + 8, true);
-      const method = view.getUint16(offset + 10, true);
-      const uncompressed = view.getUint32(offset + 24, true);
-      const nameLength = view.getUint16(offset + 28, true);
-      const extraLength = view.getUint16(offset + 30, true);
-      const commentLength = view.getUint16(offset + 32, true);
-      if ((flags & 1) || (method !== 0 && method !== 8) || uncompressed === 0xffffffff || uncompressed > 16 * 1024 * 1024) throw new Error('工作簿包含加密或超大条目，已停止解析');
-      total += uncompressed;
-      if (total > 64 * 1024 * 1024) throw new Error('工作簿解压后超过 64 MB 安全上限');
-      offset += 46 + nameLength + extraLength + commentLength;
-    }
-  }
-  function loadExcelJs() {
-    if (window.ExcelJS) return Promise.resolve(window.ExcelJS);
-    if (!excelJsLoadPromise) excelJsLoadPromise = new Promise((resolve, reject) => {
-      const script = document.createElement('script');
-      script.src = 'js/vendor/exceljs/exceljs-4.4.0.min.js';
-      script.onload = () => window.ExcelJS ? resolve(window.ExcelJS) : reject(new Error('ExcelJS 本地组件初始化失败'));
-      script.onerror = () => reject(new Error('自动验收组件加载失败，请检查本地文件后重试'));
-      document.head.appendChild(script);
-    });
-    return excelJsLoadPromise;
   }
   function excelNumber(cell) {
     const value = cell?.value;
     if (typeof value === 'number') return value;
     return value && typeof value === 'object' && typeof value.result === 'number' ? value.result : null;
   }
-  function excelFormulaValue(sheet, rowNo, expectedOperator) {
-    const value = sheet.getCell(`E${rowNo}`).value;
-    const formula = value && typeof value === 'object' ? String(value.formula || '').replace(/^=/, '') : '';
-    const match = formula.match(/^\$?([A-Z]{1,3})\$?(\d+)\s*([+*/-])\s*\$?([A-Z]{1,3})\$?(\d+)$/i);
-    if (!match || match[3] !== expectedOperator || Number(match[2]) !== rowNo || Number(match[5]) !== rowNo) return null;
-    const columns = [match[1].toUpperCase(), match[4].toUpperCase()];
-    if (!((columns[0] === 'C' && columns[1] === 'D') || (columns[0] === 'D' && columns[1] === 'C'))) return null;
-    const left = excelNumber(sheet.getCell(`${columns[0]}${rowNo}`));
-    const right = excelNumber(sheet.getCell(`${columns[1]}${rowNo}`));
-    if (left === null || right === null || (expectedOperator === '/' && right === 0)) return null;
-    const computed = expectedOperator === '+' ? left + right : expectedOperator === '*' ? left * right : expectedOperator === '/' ? left / right : left - right;
-    const cached = typeof value.result === 'number' ? value.result : computed;
-    return Math.abs(cached - computed) <= Math.max(1e-8, Math.abs(computed) * 1e-8) ? computed : null;
+  function excelFormulaValue(sheet, rowNo, rule) {
+    const cell = sheet.getCell(`E${rowNo}`);
+    const formula = String(cell.formula || '').toUpperCase().replace(/[\s$]/g, '').replace(/^=/, '').replace(/^\((.*)\)$/, '$1');
+    const first = `${rule.firstColumn}${rowNo}`;
+    const second = `${rule.secondColumn}${rowNo}`;
+    const forward = `${first}${rule.operator}${second}`;
+    const reverse = `${second}${rule.operator}${first}`;
+    const sum = rule.operator === '+' && [`SUM(${first},${second})`, `SUM(${second},${first})`, `SUM(C${rowNo}:D${rowNo})`].includes(formula);
+    if (formula !== forward && !(rule.operator !== '/' && formula === reverse) && !sum) return null;
+    const left = excelNumber(sheet.getCell(first));
+    const right = excelNumber(sheet.getCell(second));
+    if (!Number.isFinite(left) || !Number.isFinite(right) || (rule.operator === '/' && right === 0)) return null;
+    const computed = rule.operator === '+' ? left + right : rule.operator === '*' ? left * right : left / right;
+    const cached = cell.result;
+    return (cached == null || (typeof cached === 'number' && Math.abs(cached - computed) <= Math.max(1e-8, Math.abs(computed) * 1e-8))) ? computed : null;
   }
+
+  function excelRowSignatures(sheet) {
+    return Array.from({ length: 12 }, (_, index) => {
+      const cells = [1, 2, 3, 4].map((col) => sheet.getCell(index + 3, col));
+      return JSON.stringify([(cells[0].text || '').trim(), (cells[1].text || '').trim(), cells[2].value, cells[3].value]);
+    }).sort();
+  }
+
+  async function excelExpectedRows(lab) {
+    if (!excelSourceRows.has(lab.id)) {
+      const response = await fetch(lab.files.find((item) => item.primary).href);
+      if (!response.ok) throw new Error('本题素材无法加载，请刷新后重试');
+      const source = await window.XXKExcelPackage.open(await response.arrayBuffer());
+      excelSourceRows.set(lab.id, excelRowSignatures(source.sheetModel));
+    }
+    return excelSourceRows.get(lab.id);
+  }
+
+  async function checkExcelChart(archive, rule) {
+    const { child, children, descendants } = window.XXKExcelPackage;
+    const type = { '簇状柱形图': 'barChart', '折线图': 'lineChart', '饼图': 'pieChart' }[rule.label];
+    const reference = (node) => descendants(node, 'f')[0]?.textContent.replace(/[$']/g, '').trim().toUpperCase();
+    const valueEnabled = (node) => ['1', 'true'].includes(node?.getAttribute('val') ?? (node ? '1' : '0'));
+    const candidates = (await archive.charts()).flatMap((chart) => {
+      const title = descendants(child(chart, 'title'), 't').map((item) => item.textContent).join('').trim();
+      return children(child(chart, 'plotArea'), type).map((plot) => ({ title, plot }));
+    }).filter(({ plot }) => type !== 'barChart' ||
+      (child(plot, 'barDir')?.getAttribute('val') === 'col' && child(plot, 'grouping')?.getAttribute('val') === 'clustered'));
+    if (!candidates.length) return `在“数据表”工作表插入${rule.label}。`;
+    const titled = candidates.filter(({ title }) => title === rule.title);
+    if (!titled.length) return `将图表标题改为“${rule.title}”。`;
+    const sourced = titled.filter(({ plot }) => {
+      const series = children(plot, 'ser');
+      return series.length === 1 && reference(child(series[0], 'cat')) === '数据表!B3:B14' &&
+        reference(child(series[0], 'val')) === '数据表!E3:E14';
+    });
+    if (!sourced.length) return '设置一组数据系列：分类标签为 B3:B14，系列值为 E3:E14。';
+    const labelFlags = ['showVal', 'showCatName', 'showSerName', 'showPercent', 'showBubbleSize'];
+    const hasVisibleLabel = (labels) => {
+      if (!labels || valueEnabled(child(labels, 'delete'))) return false;
+      const points = children(labels, 'dLbl');
+      // Excel/WPS 会把“值”等选项写进 showVal，也允许逐点使用自定义文字；只有 dLbls 外壳不算显示标签。
+      const content = labelFlags.some((name) => valueEnabled(child(labels, name))) || points.some((item) =>
+        !valueEnabled(child(item, 'delete')) && (labelFlags.some((name) => valueEnabled(child(item, name))) ||
+          descendants(item, 't').some((text) => text.textContent.trim())));
+      return content && !points.some((item) => valueEnabled(child(item, 'delete')) || (child(item, 'showVal') && !valueEnabled(child(item, 'showVal'))));
+    };
+    const labeled = sourced.some(({ plot }) => hasVisibleLabel(child(child(plot, 'ser'), 'dLbls')) || hasVisibleLabel(child(plot, 'dLbls')));
+    return labeled ? '' : '开启数据标签，并勾选“值”或其他标签内容（例如类别名称）。';
+  }
+
+  function checkExcelFilter(archive, values, threshold) {
+    const { child, children } = window.XXKExcelPackage;
+    const filter = child(archive.sheetXml, 'autoFilter');
+    const columns = children(filter, 'filterColumn');
+    const condition = children(child(columns[0], 'customFilters'), 'customFilter');
+    if (filter?.getAttribute('ref')?.replace(/\$/g, '') !== 'A2:E14' || columns.length !== 1 ||
+        columns[0].getAttribute('colId') !== '4' || condition.length !== 1 ||
+        condition[0].getAttribute('operator') !== 'greaterThanOrEqual' || Number(condition[0].getAttribute('val')) !== threshold) return false;
+    const hidden = new Set(children(child(archive.sheetXml, 'sheetData'), 'row')
+      .filter((row) => ['1', 'true'].includes(row.getAttribute('hidden'))).map((row) => Number(row.getAttribute('r'))));
+    return values.every((value, index) => value !== null && hidden.has(index + 3) === (value < threshold));
+  }
+
+  function syncManualLabStatus(ls) {
+    ls.passed = ls.selfChecks.every(Boolean) || ls.excelAutoResult?.passedCount === 5;
+    ls.completedAt = ls.passed ? (ls.completedAt || Date.now()) : null;
+  }
+
   async function runExcelAutoCheck(input) {
     const lab = labMap.get(input.dataset.labExcelFile);
     const file = input.files?.[0];
-    if (!lab || !file) return;
-    const ls = ensureLabState(lab.id);
-    const fail = (message) => { ls.excelAutoResult = { filename: file.name, checkedAt: Date.now(), passedCount: 0, checks: [{ label: '文件读取', passed: false, detail: message }] }; persist(); rerenderKeepScroll(); };
-    if (!file.name.toLowerCase().endsWith('.xlsx') || !file.size) { fail('请选择非空的 .xlsx 工作簿'); return; }
-    if (file.size > 5 * 1024 * 1024) { fail('文件超过 5 MB 上限，未解析'); return; }
-    const label = input.closest('.excel-auto-card')?.querySelector('.excel-auto-controls label');
-    if (label) { label.setAttribute('aria-disabled', 'true'); label.textContent = '正在本机检查…'; }
+    if (lab?.kind !== 'excel' || !file || excelChecksInFlight.has(lab.id)) return;
+    const originalState = state;
+    const request = {};
+    excelChecksInFlight.set(lab.id, request);
+    excelErrors.delete(lab.id);
+    const refresh = () => { if (currentRoute() === `labs/${lab.id}`) rerenderKeepScroll(); };
+    refresh();
     try {
+      if (!file.name.toLowerCase().endsWith('.xlsx') || !file.size) throw new Error('请选择非空的 .xlsx 工作簿');
+      if (file.size > 5 * 1024 * 1024) throw new Error('文件超过 5 MB 上限，未解析');
       const buffer = await file.arrayBuffer();
-      checkExcelZipBounds(buffer);
-      const ExcelJS = await loadExcelJs();
-      const workbook = new ExcelJS.Workbook();
-      await workbook.xlsx.load(buffer);
-      if (workbook.worksheets.length > 10 || workbook.worksheets.some((s) => s.rowCount > 1000 || s.columnCount > 100)) throw new Error('工作簿超过 10 张表或每张 1000 行 × 100 列安全范围');
-      const sheet = workbook.getWorksheet('数据表');
-      if (!sheet) throw new Error('找不到“数据表”工作表，请上传本题的完成工作簿');
-      const rule = EXCEL_AUTO_RULES[lab.id];
-      const merged = sheet.model.merges?.includes('A1:E1') || sheet.model.merges?.includes('a1:e1');
+      const archive = await window.XXKExcelPackage.open(buffer);
+      const sheet = archive.sheetModel;
+      const rule = excelRule(lab);
       const title = sheet.getCell('A1');
-      const fill = String(title.fill?.fgColor?.argb || '').slice(-6).toUpperCase();
-      const titleOk = merged && title.alignment?.horizontal === 'center' && /黑体/.test(title.font?.name || '') && Number(title.font?.size) === 16 && title.font?.bold === true && ['D9EAD3', 'E2F0D9', 'C6E0B4', 'A9D18E'].includes(fill);
-      const checks = [{ label: '标题合并与格式', passed: !!titleOk, detail: titleOk ? 'A1:E1 已合并居中，黑体 16 号加粗并填充浅绿色。' : '检查 A1:E1 合并居中、黑体 16 号加粗与浅绿色填充。' }];
+      const fill = String(title.fill?.fgColor?.argb || '').slice(-6);
+      const [red, green, blue] = (fill.match(/.{2}/g) || []).map((hex) => parseInt(hex, 16));
+      const lightGreen = title.fill?.pattern === 'solid' && green >= 174 && green - red >= 7 && green - blue >= 10;
+      const titleOk = sheet.model.merges?.includes('A1:E1') && title.text?.trim() === lab.title &&
+        title.alignment?.horizontal === 'center' && /黑体|simhei/i.test(title.font?.name || '') &&
+        Number(title.font?.size) === 16 && title.font?.bold === true && lightGreen;
+      const checks = [];
+      const add = (label, passed, good, fix) => checks.push({ label, passed: Boolean(passed), detail: passed ? good : fix });
+      add('标题合并与格式', titleOk, '本题标题已合并居中，黑体 16 号加粗并填充浅绿色。', '保留本题标题，合并并居中 A1:E1，使用黑体 16 号加粗、浅绿色实心填充。');
       let centered = true;
-      for (let row = 2; row <= 14; row += 1) for (let col = 1; col <= 5; col += 1) if (sheet.getCell(row, col).alignment?.horizontal !== 'center') centered = false;
-      const widths = [1, 2, 3, 4, 5].map((col) => sheet.getColumn(col).width || 0);
-      const widthOk = widths[0] >= 7 && widths.slice(1).every((w) => w >= 12);
-      const percentOk = !rule.percent || Array.from({ length: 12 }, (_, i) => sheet.getCell(`E${i + 3}`).numFmt || '').every((n) => /0\.0+%/.test(n));
-      const layoutOk = centered && widthOk && percentOk;
-      checks.push({ label: '数据区居中与列宽', passed: layoutOk, detail: layoutOk ? `A2:E14 已水平居中且列宽合适${rule.percent ? '，E 列为百分比 1 位小数' : ''}。` : `检查 A2:E14 居中、列宽${rule.percent ? '及 E3:E14 百分比 1 位小数' : ''}。` });
-      const computed = Array.from({ length: 12 }, (_, i) => excelFormulaValue(sheet, i + 3, rule.formula));
-      const formulaOk = computed.every((value) => value !== null);
-      checks.push({ label: '公式与计算结果', passed: formulaOk, detail: formulaOk ? 'E3:E14 的每行公式运算符、引用行均正确，按 C、D 数据独立复算一致。' : '检查 E3:E14 是否填满对应的简单公式，并确认引用本行 C、D 数据。' });
-      const sorted = formulaOk && computed.every((value, i) => i === 0 || computed[i - 1] >= value);
-      checks.push({ label: '按结果列降序排序', passed: sorted, detail: sorted ? 'A3:E14 整行数据按 E 列结果从高到低排列。' : '检查整行数据是否按 E 列结果从高到低排序。' });
-      const filterRange = typeof sheet.autoFilter === 'string' ? sheet.autoFilter : sheet.autoFilter?.ref;
-      const rows = Array.from({ length: 12 }, (_, i) => sheet.getRow(i + 3));
-      const filterOk = formulaOk && filterRange === 'A2:E14' && rows.every((row, i) => !!row.hidden === (computed[i] < rule.threshold)) && rows.some((row) => row.hidden);
-      checks.push({ label: '筛选条件与结果', passed: filterOk, detail: filterOk ? `A2:E14 筛选范围正确，隐藏行与 E 列不低于 ${rule.threshold} 的结果相符。` : `检查 A2:E14 筛选范围，并筛选出 E 列不低于 ${rule.threshold} 的行。` });
-      ls.excelAutoResult = { filename: file.name, checkedAt: Date.now(), passedCount: checks.filter((c) => c.passed).length, checks };
-      ls.passed = ls.excelAutoResult.passedCount === 5;
-      ls.completedAt = ls.passed ? (ls.completedAt || Date.now()) : null;
-      persist(); rerenderKeepScroll(); showToast(`自动验收完成：${ls.excelAutoResult.passedCount} / 5 项通过`);
-    } catch (error) { fail(error?.message || '工作簿无法解析，请确认文件完整'); }
+      for (let row = 2; row <= 14; row++) {
+        for (let col = 1; col <= 5; col++) centered &&= sheet.getCell(row, col).alignment?.horizontal === 'center';
+      }
+      const widthOk = [1, 2, 3, 4, 5].every((col) => (sheet.getColumn(col).width || 0) >= (col === 1 ? 7 : 12));
+      const percentOk = !rule.percent || Array.from({ length: 12 }, (_, i) => sheet.getCell(`E${i + 3}`).numFmt || '').every((format) => /0\.0%/.test(format));
+      add('数据区居中与列宽', centered && widthOk && percentOk, '数据区格式符合要求。', `检查 A2:E14 水平居中、列宽${rule.percent ? '及 E3:E14 百分比 1 位小数' : ''}。`);
+      const values = Array.from({ length: 12 }, (_, i) => excelFormulaValue(sheet, i + 3, rule));
+      const invalid = values.findIndex((value) => value === null);
+      add('公式与计算结果', invalid === -1, 'E3:E14 的公式和独立复算一致。', `从 E${invalid + 3} 开始检查是否引用本行 C、D 单元格，运算顺序应与 ${lab.solution.formulas[0].formula} 一致。`);
+      const expectedRows = await excelExpectedRows(lab);
+      const rowsMatch = excelRowSignatures(sheet).every((row, index) => row === expectedRows[index]);
+      const sorted = invalid === -1 && values.every((value, i) => i === 0 || values[i - 1] >= value);
+      add('按结果列降序排序', sorted && rowsMatch, '原始数据行完整，结果按 E 列降序排列。', rowsMatch ? '按 E 列结果从高到低排列整个数据区。' : 'A3:D14 的原始记录发生变化。排序时请扩展选区，将整行一起移动。');
+      if (rule.chart) {
+        const hint = await checkExcelChart(archive, rule.chart);
+        add('图表与数据标签', !hint, '图表类型、标题、数据范围及数据标签均符合要求。', hint);
+      } else {
+        add('筛选条件与结果', checkExcelFilter(archive, values, rule.threshold), '筛选条件和可见记录均符合要求。', `在 A2:E14 对 E 列设置“不低于 ${rule.threshold}”，并保存筛选结果。`);
+      }
+      if (state !== originalState) return;
+      const ls = ensureLabState(lab.id);
+      ls.excelAutoResult = { filename: file.name, checkedAt: Date.now(), passedCount: checks.filter((check) => check.passed).length, checks };
+      syncManualLabStatus(ls);
+      persist();
+    } catch (error) {
+      if (state === originalState) excelErrors.set(lab.id, error?.message || '工作簿无法解析，请检查文件是否完整');
+    } finally {
+      if (excelChecksInFlight.get(lab.id) === request) excelChecksInFlight.delete(lab.id);
+      refresh();
+      document.querySelector('[data-lab-excel-file]')?.focus({ preventScroll: true });
+    }
   }
   function renderLabManualPanel(lab, ls) {
     const note = lab.kind === 'excel'
@@ -2974,8 +3033,7 @@
       if (!lab || (lab.kind === 'python' && PYTHON_LAB_ENABLED)) return;
       const ls = ensureLabState(lab.id);
       ls.selfChecks = [false, false, false, false, false];
-      ls.passed = false;
-      ls.completedAt = null;
+      syncManualLabStatus(ls);
       persist();
       rerenderKeepScroll();
       showToast('已清空自检');
@@ -3023,8 +3081,7 @@
       const wasPassed = !!ls.passed;
       ls.selfChecks[index] = t.checked;
       const all = ls.selfChecks.every(Boolean);
-      ls.passed = all;
-      ls.completedAt = all ? (ls.completedAt || Date.now()) : null;
+      syncManualLabStatus(ls);
       persist();
       if (all && !wasPassed) showToast('5 个评分点全部打勾，本题标记为已完成');
       rerenderKeepScroll();
