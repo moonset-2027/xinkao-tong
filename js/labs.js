@@ -6,1299 +6,1304 @@
   const XXK = window.XXK;
   XXK.labs = [
   {
-    "id": "py-score",
+    "id": "py-cube-volume",
     "no": "01",
     "kind": "python",
     "kindLabel": "Python 操作题",
     "module": "python",
-    "title": "成绩统计",
-    "tagline": "5 个输出，一一算对 · 程序填空",
+    "title": "正方体体积",
+    "tagline": "边长 → 体积 · for 循环 · 程序填空",
     "level": "基础",
-    "minutes": 12,
+    "minutes": 8,
     "points": 10,
-    "summary": "给你 8 名同学的信息技术模拟成绩，用 Python 算总分、平均分、优秀人数、最高分和最低分。",
-    "scenario": "某次信息技术模拟测试后，老师拿到了 8 名同学的成绩：88、76、92、58、95、81、67、90。请你补全程序，输出这组成绩的统计结果。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
+    "summary": "已知 5 个正方体的边长，求每个正方体的体积。",
+    "scenario": "一个正方体的体积 = 边长 × 边长 × 边长。程序中 sides 依次保存了 2、3、4、5、6 五条边长。请补全程序，逐行输出每个正方体的体积。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
     "checkpoints": [
-      "总分：647",
-      "平均分：80.9（保留 1 位小数）",
-      "优秀人数：3",
-      "最高分：95",
-      "最低分：58"
+      "第 1 组：体积为： 8",
+      "第 2 组：体积为： 27",
+      "第 3 组：体积为： 64",
+      "第 4 组：体积为： 125",
+      "第 5 组：体积为： 216"
     ],
     "guide": [
-      "读题，确认 scores 里有 8 个成绩，不要改动数据。",
-      "用 sum(scores) 算总分，再用 print() 按“总分：<结果>”输出。",
-      "用“总分 ÷ 人数”算平均分；输出时用 f-string 的 :.1f 或格式化保留 1 位小数。",
-      "用循环或生成式统计 90 分及以上的人数。",
-      "用 max()、min() 求最高分、最低分，逐行输出。"
+      "读程序：边长已经放在 sides 这个列表里。",
+      "用 for 循环依次取出列表中的每个边长 a。",
+      "正方体的体积是 a 的三次方，按“体积为： 数字”的格式输出。"
     ],
     "hints": [
-      "平均分要用 `/`，不要用整除 `//`。",
-      "人数是 len(scores)；90 分及以上写作 s >= 90。",
-      "输出格式要一模一样：中文冒号、标签名和顺序都不能错。",
-      "可以把总分先存到变量里，平均分直接用它来算。"
+      "a ** 3 表示 a 的三次方。",
+      "print 里的中文、冒号和引号都要保留。"
     ],
     "grader": {
       "mode": "lines",
       "labels": [
-        "总分：647",
-        "平均分：80.9（保留 1 位小数）",
-        "优秀人数：3",
-        "最高分：95",
-        "最低分：58"
+        "第 1 组：体积为： 8",
+        "第 2 组：体积为： 27",
+        "第 3 组：体积为： 64",
+        "第 4 组：体积为： 125",
+        "第 5 组：体积为： 216"
       ],
       "expected": [
-        "总分：647",
-        "平均分：80.9",
-        "优秀人数：3",
-        "最高分：95",
-        "最低分：58"
+        "体积为： 8",
+        "体积为： 27",
+        "体积为： 64",
+        "体积为： 125",
+        "体积为： 216"
       ]
     },
     "pyodideOnly": true,
-    "expectedOutput": "总分：647\n平均分：80.9\n优秀人数：3\n最高分：95\n最低分：58",
-    "fileLabel": "python-01-成绩统计.py",
+    "expectedOutput": "体积为： 8\n体积为： 27\n体积为： 64\n体积为： 125\n体积为： 216",
+    "fileLabel": "python-01-正方体体积.py",
     "files": [
       {
         "label": "下载 .py 素材（程序填空）",
-        "href": "assets/labs/python/python-01-成绩统计.py",
-        "filename": "python-01-成绩统计.py",
+        "href": "assets/labs/python/python-01-正方体体积.py",
+        "filename": "python-01-正方体体积.py",
         "primary": true
       },
       {
         "label": "下载参考答案 .py",
-        "href": "assets/labs/python/python-01-成绩统计-参考答案.py",
-        "filename": "python-01-成绩统计-参考答案.py"
+        "href": "assets/labs/python/python-01-正方体体积-参考答案.py",
+        "filename": "python-01-正方体体积-参考答案.py"
       }
     ],
-    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\nscores = [88, 76, 92, 58, 95, 81, 67, 90]\n\ntotal = ①\nprint(f\"总分：{total}\")\n\navg = ②\nprint(f\"平均分：{avg:.1f}\")\n\nexcellent = sum(1 for s in scores if ③)\nprint(f\"优秀人数：{excellent}\")\n\nprint(f\"最高分：{④}\")\nprint(f\"最低分：{⑤}\")\n",
-    "answerCode": "scores = [88, 76, 92, 58, 95, 81, 67, 90]\n\ntotal = sum(scores)\nprint(f\"总分：{total}\")\n\navg = total / len(scores)\nprint(f\"平均分：{avg:.1f}\")\n\nexcellent = sum(1 for s in scores if s >= 90)\nprint(f\"优秀人数：{excellent}\")\n\nprint(f\"最高分：{max(scores)}\")\nprint(f\"最低分：{min(scores)}\")\n"
+    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\nsides = [2, 3, 4, 5, 6]\n①\n    print(\"体积为：\", ②)\n",
+    "answerCode": "sides = [2, 3, 4, 5, 6]\nfor a in sides:\n    print(\"体积为：\", a ** 3)\n"
   },
   {
-    "id": "py-prime",
+    "id": "py-bacteria-growth",
     "no": "02",
     "kind": "python",
     "kindLabel": "Python 操作题",
     "module": "python",
-    "title": "素数统计",
-    "tagline": "循环 + 判断，找出 21 个素数 · 程序填空",
+    "title": "细菌繁殖",
+    "tagline": "每天翻一倍 · 乘方与循环 · 程序填空",
     "level": "基础",
-    "minutes": 15,
+    "minutes": 8,
     "points": 10,
-    "summary": "找出 100～200 之间（含 100 和 200）的所有素数，从小到大每行输出一个，最后统计个数。",
-    "scenario": "数学兴趣小组想统计 100～200 之间的素数。请你编写程序：找出所有素数，从小到大每行输出一个，最后一行输出素数个数。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
+    "summary": "一种细菌每天翻一倍，第 1 天有 10 个。求第 1、2、3、5、6 天的细菌总量。",
+    "scenario": "第 1 天有 10 个细菌，此后每天的数量都是前一天的 2 倍。days 列表给出了要计算的天数 1、2、3、5、6，请补全程序，逐行输出“细菌总量为： 数量”。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
     "checkpoints": [
-      "程序能正常运行并产生输出",
-      "找出 100～200 内全部 21 个素数，一个不少、一个不多",
-      "从小到大、每行输出一个素数",
-      "最后一行输出：素数个数：21",
-      "代码中使用了循环和条件判断"
+      "第 1 组：细菌总量为： 10",
+      "第 2 组：细菌总量为： 20",
+      "第 3 组：细菌总量为： 40",
+      "第 4 组：细菌总量为： 160",
+      "第 5 组：细菌总量为： 320"
     ],
     "guide": [
-      "用 for n in range(100, 201) 逐个检查候选数。",
-      "对每个 n，先用一个标记变量表示“暂时是素数”，再用 i 从 2 开始试除。",
-      "发现 n % i == 0 时，把标记改为 False 并立刻 break。",
-      "检查完后如果标记仍为 True，就把 n 加入列表并输出。",
-      "所有素数输出完后，再用一行输出素数个数。"
+      "第 n 天的数量 = 10 × 2 的 (n−1) 次方。",
+      "用 ** 表示乘方，指数 (n - 1) 不能写错。",
+      "用 for 循环逐天计算并输出。"
     ],
     "hints": [
-      "试除可以只到 int(n ** 0.5) + 1，不必一直试到 n - 1。",
-      "1 不是素数；这道题的范围从 100 开始，所以不用处理 1。",
-      "break 只跳出内层试除循环，不要跳出外层枚举循环。",
-      "先收集素数列表再统一输出，最容易控制“每行一个”和“最后一行个数”。"
+      "第 1 天是 10 个，不是 20 个。",
+      "n = 6 时，10 × 2 ** 5 = 320。"
     ],
-    "expectedOutput": "101\n103\n107\n109\n113\n127\n131\n137\n139\n149\n151\n157\n163\n167\n173\n179\n181\n191\n193\n197\n199\n素数个数：21",
-    "fileLabel": "python-02-素数统计.py",
+    "grader": {
+      "mode": "lines",
+      "labels": [
+        "第 1 组：细菌总量为： 10",
+        "第 2 组：细菌总量为： 20",
+        "第 3 组：细菌总量为： 40",
+        "第 4 组：细菌总量为： 160",
+        "第 5 组：细菌总量为： 320"
+      ],
+      "expected": [
+        "细菌总量为： 10",
+        "细菌总量为： 20",
+        "细菌总量为： 40",
+        "细菌总量为： 160",
+        "细菌总量为： 320"
+      ]
+    },
+    "pyodideOnly": true,
+    "expectedOutput": "细菌总量为： 10\n细菌总量为： 20\n细菌总量为： 40\n细菌总量为： 160\n细菌总量为： 320",
+    "fileLabel": "python-02-细菌繁殖.py",
     "files": [
       {
         "label": "下载 .py 素材（程序填空）",
-        "href": "assets/labs/python/python-02-素数统计.py",
-        "filename": "python-02-素数统计.py",
+        "href": "assets/labs/python/python-02-细菌繁殖.py",
+        "filename": "python-02-细菌繁殖.py",
         "primary": true
       },
       {
         "label": "下载参考答案 .py",
-        "href": "assets/labs/python/python-02-素数统计-参考答案.py",
-        "filename": "python-02-素数统计-参考答案.py"
+        "href": "assets/labs/python/python-02-细菌繁殖-参考答案.py",
+        "filename": "python-02-细菌繁殖-参考答案.py"
       }
     ],
-    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\nprimes = []\n\nfor n in ①:\n    is_prime = True\n    for i in ②:\n        if ③:\n            ④\n            break\n    ⑤\n        primes.append(n)\n\nfor p in primes:\n    print(p)\nprint(f\"素数个数：{len(primes)}\")\n",
-    "answerCode": "primes = []\n\nfor n in range(100, 201):\n    is_prime = True\n    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            is_prime = False\n            break\n    if is_prime:\n        primes.append(n)\n\nfor p in primes:\n    print(p)\nprint(f\"素数个数：{len(primes)}\")\n"
+    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\ndays = [1, 2, 3, 5, 6]\nfor n in days:\n    total = 10 * 2 ** ①\n    ②\n",
+    "answerCode": "days = [1, 2, 3, 5, 6]\nfor n in days:\n    total = 10 * 2 ** (n - 1)\n    print(\"细菌总量为：\", total)\n"
   },
   {
-    "id": "py-perfect",
+    "id": "py-odd-even",
     "no": "03",
     "kind": "python",
     "kindLabel": "Python 操作题",
     "module": "python",
-    "title": "完数",
-    "tagline": "循环试因子：6、28、496 · 程序填空",
-    "level": "进阶",
-    "minutes": 15,
+    "title": "奇偶性",
+    "tagline": "判断奇偶 · if / else · 程序填空",
+    "level": "基础",
+    "minutes": 8,
     "points": 10,
-    "summary": "找出 1～1000 以内的所有完数，统计个数并报告最大完数。",
-    "scenario": "一个自然数恰好等于它所有真因子（不包括它本身）之和，这个数就叫“完数”。例如 6 = 1 + 2 + 3。请找出 1～1000（含 1 和 1000）之间的全部完数。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
+    "summary": "判断 5 个正整数的奇偶性。",
+    "scenario": "nums 列表给出了 4、7、10、15、22 五个正整数。偶数输出“是偶数。”，奇数输出“是奇数。”请补全程序并逐行输出结果。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
     "checkpoints": [
-      "第一行：6",
-      "第二行：28",
-      "第三行：496",
-      "第四行：完数个数：3",
-      "第五行：最大完数：496"
+      "第 1 组：是偶数。",
+      "第 2 组：是奇数。",
+      "第 3 组：是偶数。",
+      "第 4 组：是奇数。",
+      "第 5 组：是偶数。"
     ],
     "guide": [
-      "对 1～1000 的每个数 n，枚举 1 到 n-1 的因子。",
-      "能整除 n 的因子累加到一个变量 s。",
-      "如果 s == n，就认定为完数并加入列表。",
-      "按格式输出每个完数、完数个数和最大完数。"
+      "用 x % 2 的余数判断奇偶：余数为 0 是偶数。",
+      "if 后面写判断条件，注意使用 ==。",
+      "else 分支负责奇数。"
     ],
     "hints": [
-      "1 没有真因子，s 为 0；枚举时注意循环范围。",
-      "先收集到列表再输出，最后一行可以直接用 max(perfect)。"
+      "== 是判断相等，= 是赋值。",
+      "条件行和 else 行末尾都要有英文冒号。"
     ],
     "grader": {
       "mode": "lines",
       "labels": [
-        "第一行：6",
-        "第二行：28",
-        "第三行：496",
-        "第四行：完数个数：3",
-        "第五行：最大完数：496"
+        "第 1 组：是偶数。",
+        "第 2 组：是奇数。",
+        "第 3 组：是偶数。",
+        "第 4 组：是奇数。",
+        "第 5 组：是偶数。"
       ],
       "expected": [
-        "6",
-        "28",
-        "496",
-        "完数个数：3",
-        "最大完数：496"
+        "是偶数。",
+        "是奇数。",
+        "是偶数。",
+        "是奇数。",
+        "是偶数。"
       ]
     },
     "pyodideOnly": true,
-    "expectedOutput": "6\n28\n496\n完数个数：3\n最大完数：496",
-    "fileLabel": "python-03-完数.py",
+    "expectedOutput": "是偶数。\n是奇数。\n是偶数。\n是奇数。\n是偶数。",
+    "fileLabel": "python-03-奇偶性.py",
     "files": [
       {
         "label": "下载 .py 素材（程序填空）",
-        "href": "assets/labs/python/python-03-完数.py",
-        "filename": "python-03-完数.py",
+        "href": "assets/labs/python/python-03-奇偶性.py",
+        "filename": "python-03-奇偶性.py",
         "primary": true
       },
       {
         "label": "下载参考答案 .py",
-        "href": "assets/labs/python/python-03-完数-参考答案.py",
-        "filename": "python-03-完数-参考答案.py"
+        "href": "assets/labs/python/python-03-奇偶性-参考答案.py",
+        "filename": "python-03-奇偶性-参考答案.py"
       }
     ],
-    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\nperfect = []\nfor n in ①:\n    s = 0\n    for i in ②:\n        ③\n            s += i\n    ④\n        ⑤\n\nfor x in perfect:\n    print(x)\nprint(f\"完数个数：{len(perfect)}\")\nprint(f\"最大完数：{max(perfect)}\")\n",
-    "answerCode": "perfect = []\nfor n in range(1, 1001):\n    s = 0\n    for i in range(1, n):\n        if n % i == 0:\n            s += i\n    if s == n:\n        perfect.append(n)\n\nfor x in perfect:\n    print(x)\nprint(f\"完数个数：{len(perfect)}\")\nprint(f\"最大完数：{max(perfect)}\")\n"
+    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\nnums = [4, 7, 10, 15, 22]\nfor x in nums:\n    if ①:\n        print(\"是偶数。\")\n    ②\n        print(\"是奇数。\")\n",
+    "answerCode": "nums = [4, 7, 10, 15, 22]\nfor x in nums:\n    if x % 2 == 0:\n        print(\"是偶数。\")\n    else:\n        print(\"是奇数。\")\n"
   },
   {
-    "id": "py-narcissistic",
+    "id": "py-sprint-grade",
     "no": "04",
     "kind": "python",
     "kindLabel": "Python 操作题",
     "module": "python",
-    "title": "水仙花数",
-    "tagline": "三位数各位立方和 · 程序填空",
+    "title": "折算等级",
+    "tagline": "50 米成绩分四档 · if / elif · 程序填空",
     "level": "基础",
-    "minutes": 12,
+    "minutes": 10,
     "points": 10,
-    "summary": "找出全部三位水仙花数，每行一个并按从小到大输出，最后统计个数。",
-    "scenario": "一个三位数如果等于它各位数字的立方和，就称为“水仙花数”，例如 153 = 1³ + 5³ + 3³。请找出所有三位水仙花数。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
+    "summary": "按 50 米短跑成绩判定优秀、良好、合格或不合格。",
+    "scenario": "折算规则：成绩不超过 7.3 秒为优秀；超过 7.3 秒且不超过 7.5 秒为良好；超过 7.5 秒且不超过 9.5 秒为合格；超过 9.5 秒为不合格。times 中依次是 6.8、7.3、7.5、9.5、9.6，请补全程序并逐行输出等级。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
     "checkpoints": [
-      "第一行：153",
-      "第二行：370",
-      "第三行：371",
-      "第四行：407",
-      "第五行：水仙花数个数：4"
+      "第 1 组：优秀",
+      "第 2 组：优秀",
+      "第 3 组：良好",
+      "第 4 组：合格",
+      "第 5 组：不合格"
     ],
     "guide": [
-      "枚举 100～999 的每个三位数。",
-      "用 // 和 % 分别取出百位、十位、个位数字。",
-      "把三个数字的立方相加，与原数比较。",
-      "相等就输出；最后输出水仙花数个数。"
+      "用 if / elif / else 从快到慢依次判断。",
+      "注意边界：7.3 是优秀，7.5 是良好，9.5 是合格。",
+      "每个分支只输出“优秀 / 良好 / 合格 / 不合格”。"
     ],
     "hints": [
-      "百位 = n // 100，十位 = n // 10 % 10，个位 = n % 10。",
-      "乘方可以用 a ** 3 或 a * a * a。"
+      "前一个条件不成立，才会进入 elif。",
+      "成绩越小越好，所以先判断 x <= 7.3。"
     ],
     "grader": {
       "mode": "lines",
       "labels": [
-        "第一行：153",
-        "第二行：370",
-        "第三行：371",
-        "第四行：407",
-        "第五行：水仙花数个数：4"
+        "第 1 组：优秀",
+        "第 2 组：优秀",
+        "第 3 组：良好",
+        "第 4 组：合格",
+        "第 5 组：不合格"
       ],
       "expected": [
-        "153",
-        "370",
-        "371",
-        "407",
-        "水仙花数个数：4"
+        "优秀",
+        "优秀",
+        "良好",
+        "合格",
+        "不合格"
       ]
     },
     "pyodideOnly": true,
-    "expectedOutput": "153\n370\n371\n407\n水仙花数个数：4",
-    "fileLabel": "python-04-水仙花数.py",
+    "expectedOutput": "优秀\n优秀\n良好\n合格\n不合格",
+    "fileLabel": "python-04-折算等级.py",
     "files": [
       {
         "label": "下载 .py 素材（程序填空）",
-        "href": "assets/labs/python/python-04-水仙花数.py",
-        "filename": "python-04-水仙花数.py",
+        "href": "assets/labs/python/python-04-折算等级.py",
+        "filename": "python-04-折算等级.py",
         "primary": true
       },
       {
         "label": "下载参考答案 .py",
-        "href": "assets/labs/python/python-04-水仙花数-参考答案.py",
-        "filename": "python-04-水仙花数-参考答案.py"
+        "href": "assets/labs/python/python-04-折算等级-参考答案.py",
+        "filename": "python-04-折算等级-参考答案.py"
       }
     ],
-    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\nflowers = []\nfor n in ①:\n    a = ②\n    b = ③\n    c = ④\n    if ⑤:\n        flowers.append(n)\n\nfor x in flowers:\n    print(x)\nprint(f\"水仙花数个数：{len(flowers)}\")\n",
-    "answerCode": "flowers = []\nfor n in range(100, 1000):\n    a = n // 100\n    b = n // 10 % 10\n    c = n % 10\n    if a ** 3 + b ** 3 + c ** 3 == n:\n        flowers.append(n)\n\nfor x in flowers:\n    print(x)\nprint(f\"水仙花数个数：{len(flowers)}\")\n"
+    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\ntimes = [6.8, 7.3, 7.5, 9.5, 9.6]\nfor x in times:\n    if ①:\n        print(\"优秀\")\n    ②\n        print(\"良好\")\n    ③\n        print(\"合格\")\n    ④\n        print(\"不合格\")\n",
+    "answerCode": "times = [6.8, 7.3, 7.5, 9.5, 9.6]\nfor x in times:\n    if x <= 7.3:\n        print(\"优秀\")\n    elif x <= 7.5:\n        print(\"良好\")\n    elif x <= 9.5:\n        print(\"合格\")\n    else:\n        print(\"不合格\")\n"
   },
   {
-    "id": "py-fib",
+    "id": "py-ph",
     "no": "05",
     "kind": "python",
     "kindLabel": "Python 操作题",
     "module": "python",
-    "title": "斐波那契数列",
-    "tagline": "前两项为 1、1 · 程序填空",
+    "title": "PH值",
+    "tagline": "三档酸雨判断 · if / elif · 程序填空",
     "level": "基础",
-    "minutes": 12,
+    "minutes": 10,
     "points": 10,
-    "summary": "生成斐波那契数列前 10 项，求第 10 项、前 10 项和、偶数个数和最大项，并输出整列。",
-    "scenario": "斐波那契数列的前两项都是 1，从第 3 项起，每一项等于前两项之和。请生成前 10 项，完成指定输出。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
+    "summary": "按 PH 值判断雨水属于重度酸雨、轻度酸雨还是非酸雨。",
+    "scenario": "规则：PH 值小于 4.7 为“重度酸雨”；大于等于 4.7 且不超过 5.6 为“轻度酸雨”；大于 5.6 为“非酸雨”。ph_values 中依次是 4.5、4.7、5.6、6.0、7.0，请补全程序并逐行输出。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
     "checkpoints": [
-      "第10项：55",
-      "前10项和：143",
-      "偶数个数：3",
-      "最大项：55",
-      "前10项：1 1 2 3 5 8 13 21 34 55"
+      "第 1 组：重度酸雨",
+      "第 2 组：轻度酸雨",
+      "第 3 组：轻度酸雨",
+      "第 4 组：非酸雨",
+      "第 5 组：非酸雨"
     ],
     "guide": [
-      "从列表 [1, 1] 开始。",
-      "用循环补到 10 项：每次追加最后两项之和。",
-      "用下标 / sum / len / max 等求值。",
-      "按题目给定的五种格式逐行输出。"
+      "先判断 PH 是否小于 4.7。",
+      "4.7 和 5.6 都属于“轻度酸雨”，所以第二段用 <=。",
+      "两个条件都不成立时输出“非酸雨”。"
     ],
     "hints": [
-      "若 fib 长度为 i，新项是 fib[i-1] + fib[i-2]。",
-      "偶数个数可用 sum(1 for x in fib if x % 2 == 0)。"
+      "5.6 时是轻度酸雨，不是非酸雨。",
+      "elif 是 else if 的缩写，后面同样要写条件。"
     ],
     "grader": {
       "mode": "lines",
       "labels": [
-        "第10项：55",
-        "前10项和：143",
-        "偶数个数：3",
-        "最大项：55",
-        "前10项：1 1 2 3 5 8 13 21 34 55"
+        "第 1 组：重度酸雨",
+        "第 2 组：轻度酸雨",
+        "第 3 组：轻度酸雨",
+        "第 4 组：非酸雨",
+        "第 5 组：非酸雨"
       ],
       "expected": [
-        "第10项：55",
-        "前10项和：143",
-        "偶数个数：3",
-        "最大项：55",
-        "前10项：1 1 2 3 5 8 13 21 34 55"
+        "重度酸雨",
+        "轻度酸雨",
+        "轻度酸雨",
+        "非酸雨",
+        "非酸雨"
       ]
     },
     "pyodideOnly": true,
-    "expectedOutput": "第10项：55\n前10项和：143\n偶数个数：3\n最大项：55\n前10项：1 1 2 3 5 8 13 21 34 55",
-    "fileLabel": "python-05-斐波那契数列.py",
+    "expectedOutput": "重度酸雨\n轻度酸雨\n轻度酸雨\n非酸雨\n非酸雨",
+    "fileLabel": "python-05-PH值.py",
     "files": [
       {
         "label": "下载 .py 素材（程序填空）",
-        "href": "assets/labs/python/python-05-斐波那契数列.py",
-        "filename": "python-05-斐波那契数列.py",
+        "href": "assets/labs/python/python-05-PH值.py",
+        "filename": "python-05-PH值.py",
         "primary": true
       },
       {
         "label": "下载参考答案 .py",
-        "href": "assets/labs/python/python-05-斐波那契数列-参考答案.py",
-        "filename": "python-05-斐波那契数列-参考答案.py"
+        "href": "assets/labs/python/python-05-PH值-参考答案.py",
+        "filename": "python-05-PH值-参考答案.py"
       }
     ],
-    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\nfib = [1, 1]\nfor i in ②:\n    fib.append(①)\n\nprint(f\"第10项：{fib[-1]}\")\nprint(f\"前10项和：{sum(fib)}\")\nprint(f\"偶数个数：{③}\")\nprint(f\"最大项：{④}\")\nprint(\"前10项：\" + ⑤)\n",
-    "answerCode": "fib = [1, 1]\nfor i in range(2, 10):\n    fib.append(fib[i - 1] + fib[i - 2])\n\nprint(f\"第10项：{fib[-1]}\")\nprint(f\"前10项和：{sum(fib)}\")\nprint(f\"偶数个数：{sum(1 for x in fib if x % 2 == 0)}\")\nprint(f\"最大项：{max(fib)}\")\nprint(\"前10项：\" + \" \".join(map(str, fib)))\n"
+    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\nph_values = [4.5, 4.7, 5.6, 6.0, 7.0]\nfor ph in ph_values:\n    if ①:\n        print(\"重度酸雨\")\n    ②\n        print(\"轻度酸雨\")\n    ③\n        print(\"非酸雨\")\n",
+    "answerCode": "ph_values = [4.5, 4.7, 5.6, 6.0, 7.0]\nfor ph in ph_values:\n    if ph < 4.7:\n        print(\"重度酸雨\")\n    elif ph <= 5.6:\n        print(\"轻度酸雨\")\n    else:\n        print(\"非酸雨\")\n"
   },
   {
-    "id": "py-temp",
+    "id": "py-swap",
     "no": "06",
     "kind": "python",
     "kindLabel": "Python 操作题",
     "module": "python",
-    "title": "摄氏温度转换",
-    "tagline": "F = C × 9 ÷ 5 + 32 · 程序填空",
+    "title": "交换数据",
+    "tagline": "让大数在前 · 交换变量 · 程序填空",
     "level": "基础",
-    "minutes": 10,
+    "minutes": 8,
     "points": 10,
-    "summary": "把 5 个摄氏度转换成华氏度：每个转换结果保留 1 位小数。",
-    "scenario": "物理小组记录了 0、10、20、30、40 五个摄氏度值。请用公式 F = C × 9 ÷ 5 + 32 换算成华氏度，并逐行输出。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
+    "summary": "5 对整数，把每对中的较大数放到前面再输出。",
+    "scenario": "pairs 保存了 (3, 8)、(9, 2)、(5, 5)、(12, 4)、(1, 7) 五对整数。若前一个数比后一个数小，就交换两个数。请补全程序，每行按“大数是 大数 小数是 小数”输出。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
     "checkpoints": [
-      "0摄氏度=32.0华氏度",
-      "10摄氏度=50.0华氏度",
-      "20摄氏度=68.0华氏度",
-      "30摄氏度=86.0华氏度",
-      "40摄氏度=104.0华氏度"
+      "第 1 组：大数是 8 小数是 3",
+      "第 2 组：大数是 9 小数是 2",
+      "第 3 组：大数是 5 小数是 5",
+      "第 4 组：大数是 12 小数是 4",
+      "第 5 组：大数是 7 小数是 1"
     ],
     "guide": [
-      "准备列表 [0, 10, 20, 30, 40]。",
-      "对每个 C 计算 F = C * 9 / 5 + 32。",
-      "用 f-string 的 :.1f 把 F 保留 1 位小数。",
-      "每行输出：{C}摄氏度={F}华氏度。"
+      "a 在前、b 在后；如果 a 比 b 小，就交换它们。",
+      "Python 可以一行交换两个变量：a, b = b, a。",
+      "交换后统一按“大数是 … 小数是 …”输出。"
     ],
     "hints": [
-      "Python 的 / 是小数除法，不要写 //。",
-      "输出中的摄氏度、华氏度是中文，等号两边不要加空格。"
+      "变量交换不交换数值本身，怎么比大小要看清楚。",
+      "5 和 5 相等时不需要交换。"
     ],
     "grader": {
       "mode": "lines",
       "labels": [
-        "0摄氏度=32.0华氏度",
-        "10摄氏度=50.0华氏度",
-        "20摄氏度=68.0华氏度",
-        "30摄氏度=86.0华氏度",
-        "40摄氏度=104.0华氏度"
+        "第 1 组：大数是 8 小数是 3",
+        "第 2 组：大数是 9 小数是 2",
+        "第 3 组：大数是 5 小数是 5",
+        "第 4 组：大数是 12 小数是 4",
+        "第 5 组：大数是 7 小数是 1"
       ],
       "expected": [
-        "0摄氏度=32.0华氏度",
-        "10摄氏度=50.0华氏度",
-        "20摄氏度=68.0华氏度",
-        "30摄氏度=86.0华氏度",
-        "40摄氏度=104.0华氏度"
+        "大数是 8 小数是 3",
+        "大数是 9 小数是 2",
+        "大数是 5 小数是 5",
+        "大数是 12 小数是 4",
+        "大数是 7 小数是 1"
       ]
     },
     "pyodideOnly": true,
-    "expectedOutput": "0摄氏度=32.0华氏度\n10摄氏度=50.0华氏度\n20摄氏度=68.0华氏度\n30摄氏度=86.0华氏度\n40摄氏度=104.0华氏度",
-    "fileLabel": "python-06-摄氏温度转换.py",
+    "expectedOutput": "大数是 8 小数是 3\n大数是 9 小数是 2\n大数是 5 小数是 5\n大数是 12 小数是 4\n大数是 7 小数是 1",
+    "fileLabel": "python-06-交换数据.py",
     "files": [
       {
         "label": "下载 .py 素材（程序填空）",
-        "href": "assets/labs/python/python-06-摄氏温度转换.py",
-        "filename": "python-06-摄氏温度转换.py",
+        "href": "assets/labs/python/python-06-交换数据.py",
+        "filename": "python-06-交换数据.py",
         "primary": true
       },
       {
         "label": "下载参考答案 .py",
-        "href": "assets/labs/python/python-06-摄氏温度转换-参考答案.py",
-        "filename": "python-06-摄氏温度转换-参考答案.py"
+        "href": "assets/labs/python/python-06-交换数据-参考答案.py",
+        "filename": "python-06-交换数据-参考答案.py"
       }
     ],
-    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\ncelsius = [0, 10, 20, 30, 40]\nfor c in celsius:\n    f = ①\n    print(f\"{c}摄氏度={f②}华氏度\")\n",
-    "answerCode": "celsius = [0, 10, 20, 30, 40]\nfor c in celsius:\n    f = c * 9 / 5 + 32\n    print(f\"{c}摄氏度={f:.1f}华氏度\")\n"
+    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\npairs = [(3, 8), (9, 2), (5, 5), (12, 4), (1, 7)]\nfor a, b in pairs:\n    if ①:\n        ②\n    print(\"大数是\", a, \"小数是\", b)\n",
+    "answerCode": "pairs = [(3, 8), (9, 2), (5, 5), (12, 4), (1, 7)]\nfor a, b in pairs:\n    if a < b:\n        a, b = b, a\n    print(\"大数是\", a, \"小数是\", b)\n"
   },
   {
-    "id": "py-taxi",
+    "id": "py-bmi",
     "no": "07",
     "kind": "python",
     "kindLabel": "Python 操作题",
     "module": "python",
-    "title": "出租车计费",
-    "tagline": "起步价 + 超出部分 · 程序填空",
-    "level": "进阶",
-    "minutes": 15,
+    "title": "BMI指数",
+    "tagline": "BMI 三段判断 · if / elif · 程序填空",
+    "level": "基础",
+    "minutes": 10,
     "points": 10,
-    "summary": "按“起步价 10 元（含 3 公里），超过 3 公里每公里 2.5 元”计算 5 个里程的费用。",
-    "scenario": "某市出租车计费规则：行程不超过 3 公里收起步价 10 元；超过 3 公里的部分按每公里 2.5 元计费。请对里程 [2,3,5,8,12] 公里逐行输出费用。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
+    "summary": "根据身高和体重计算 BMI，并判断偏瘦、正常或偏胖。",
+    "scenario": "BMI = 体重（千克）÷ 身高（米）的平方。BMI < 18.5 为偏瘦，18.5 ≤ BMI ≤ 24 为正常，BMI > 24 为偏胖。data 中依次是 (1.60,47)、(1.60,48)、(1.60,61)、(1.60,62)、(1.70,70)，请补全程序并逐行输出体型。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
     "checkpoints": [
-      "2公里：10.0元",
-      "3公里：10.0元",
-      "5公里：15.0元",
-      "8公里：22.5元",
-      "12公里：32.5元"
+      "第 1 组：您的体型为偏瘦",
+      "第 2 组：您的体型正常",
+      "第 3 组：您的体型正常",
+      "第 4 组：您的体型为偏胖",
+      "第 5 组：您的体型为偏胖"
     ],
     "guide": [
-      "遍历里程列表 [2, 3, 5, 8, 12]。",
-      "若公里数 <= 3，费用为 10；否则为 10 + (公里数 - 3) * 2.5。",
-      "每行按“<公里>公里：<费用>元”的格式输出，费用保留 1 位小数。"
+      "BMI 公式是体重除以身高的平方：w / h ** 2。",
+      "按偏瘦、正常、偏胖三挡判断，注意 24 属于正常。",
+      "每行只输出对应的体型文字。"
     ],
     "hints": [
-      "三条公里以内的费用都是 10.0 元。",
-      "注意用 float 除法，最后用 f-string 的 :.1f 保留 1 位小数。"
+      "身高要平方：h ** 2。",
+      "只有前一个条件不成立时才检查 bmi <= 24。"
     ],
     "grader": {
       "mode": "lines",
       "labels": [
-        "2公里：10.0元",
-        "3公里：10.0元",
-        "5公里：15.0元",
-        "8公里：22.5元",
-        "12公里：32.5元"
+        "第 1 组：您的体型为偏瘦",
+        "第 2 组：您的体型正常",
+        "第 3 组：您的体型正常",
+        "第 4 组：您的体型为偏胖",
+        "第 5 组：您的体型为偏胖"
       ],
       "expected": [
-        "2公里：10.0元",
-        "3公里：10.0元",
-        "5公里：15.0元",
-        "8公里：22.5元",
-        "12公里：32.5元"
+        "您的体型为偏瘦",
+        "您的体型正常",
+        "您的体型正常",
+        "您的体型为偏胖",
+        "您的体型为偏胖"
       ]
     },
     "pyodideOnly": true,
-    "expectedOutput": "2公里：10.0元\n3公里：10.0元\n5公里：15.0元\n8公里：22.5元\n12公里：32.5元",
-    "fileLabel": "python-07-出租车计费.py",
+    "expectedOutput": "您的体型为偏瘦\n您的体型正常\n您的体型正常\n您的体型为偏胖\n您的体型为偏胖",
+    "fileLabel": "python-07-BMI指数.py",
     "files": [
       {
         "label": "下载 .py 素材（程序填空）",
-        "href": "assets/labs/python/python-07-出租车计费.py",
-        "filename": "python-07-出租车计费.py",
+        "href": "assets/labs/python/python-07-BMI指数.py",
+        "filename": "python-07-BMI指数.py",
         "primary": true
       },
       {
         "label": "下载参考答案 .py",
-        "href": "assets/labs/python/python-07-出租车计费-参考答案.py",
-        "filename": "python-07-出租车计费-参考答案.py"
+        "href": "assets/labs/python/python-07-BMI指数-参考答案.py",
+        "filename": "python-07-BMI指数-参考答案.py"
       }
     ],
-    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\ndistances = [2, 3, 5, 8, 12]\nfor km in distances:\n    if ①:\n        fee = 10\n    else:\n        fee = ②\n    print(f\"{km}公里：{fee③}元\")\n",
-    "answerCode": "distances = [2, 3, 5, 8, 12]\nfor km in distances:\n    if km <= 3:\n        fee = 10\n    else:\n        fee = 10 + (km - 3) * 2.5\n    print(f\"{km}公里：{fee:.1f}元\")\n"
+    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\ndata = [(1.60, 47), (1.60, 48), (1.60, 61), (1.60, 62), (1.70, 70)]\nfor h, w in data:\n    bmi = ①\n    if ②:\n        print(\"您的体型为偏瘦\")\n    elif ③:\n        print(\"您的体型正常\")\n    ④\n        print(\"您的体型为偏胖\")\n",
+    "answerCode": "data = [(1.60, 47), (1.60, 48), (1.60, 61), (1.60, 62), (1.70, 70)]\nfor h, w in data:\n    bmi = w / h ** 2\n    if bmi < 18.5:\n        print(\"您的体型为偏瘦\")\n    elif bmi <= 24:\n        print(\"您的体型正常\")\n    else:\n        print(\"您的体型为偏胖\")\n"
   },
   {
-    "id": "py-caesar",
+    "id": "py-bike-fee",
     "no": "08",
     "kind": "python",
     "kindLabel": "Python 操作题",
     "module": "python",
-    "title": "凯撒密码",
-    "tagline": "大写字母向后移 3 位 · 程序填空",
-    "level": "进阶",
-    "minutes": 15,
+    "title": "共享单车收费",
+    "tagline": "30 分钟一档 · 调度费 20 元 · 程序填空",
+    "level": "基础",
+    "minutes": 12,
     "points": 10,
-    "summary": "把 5 个大写单词每个字母向后移 3 位，Z 之后回到 A。",
-    "scenario": "凯撒密码把字母表的每个字母向后移动固定位数。请实现向后移动 3 位的加密，对 HELLO、PYTHON、ABC、XYZ、NANJING 逐行输出密文。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
+    "summary": "按每 30 分钟 1.5 元、超出停车范围加收 20 元，计算 5 次骑行的费用。",
+    "scenario": "共享单车每次骑行每 30 分钟收费 1.5 元，不满 30 分钟也按 30 分钟算；如果超出停车范围，再加收 20 元。rides 中是五次记录 (分钟, 是否超出)：20 否、30 否、31 否、60 是、75 是，请补全程序并逐行输出“本次骑行应付款为： 金额 元。”\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
     "checkpoints": [
-      "HELLO 的加密结果",
-      "PYTHON 的加密结果",
-      "ABC 的加密结果",
-      "XYZ 的加密结果",
-      "NANJING 的加密结果"
+      "第 1 组：本次骑行应付款为： 1.5 元。",
+      "第 2 组：本次骑行应付款为： 1.5 元。",
+      "第 3 组：本次骑行应付款为： 3.0 元。",
+      "第 4 组：本次骑行应付款为： 23.0 元。",
+      "第 5 组：本次骑行应付款为： 24.5 元。"
     ],
     "guide": [
-      "写一个处理大写字母的函数：ord 取编码，减 A 的编码得到 0～25。",
-      "加密后的编码 = (原位置 + 3) % 26 + ord('A')。",
-      "遍历给定列表，每行输出一个加密结果。",
-      "保持大写，Z 后循环回 A。"
+      "先算骑行费：正好是 30 分钟的整数倍时用 t // 30 档；否则要多算一档。",
+      "用 % 判断是否为 30 的整数倍。",
+      "如果 c 为“是”，在骑行费上再加 20 元。"
     ],
     "hints": [
-      "可用 chr(ord(ch) + 3) 处理一般情况，但 Z、Y、X 需要回到开头。",
-      "NANJING 的每个字母都逐位移 3 位，例如 N → Q。"
+      "31 分钟按 60 分钟收费，所以是 3.0 元。",
+      "60 分钟且超出范围：3.0 + 20 = 23.0 元。"
     ],
     "grader": {
       "mode": "lines",
       "labels": [
-        "HELLO 的加密结果",
-        "PYTHON 的加密结果",
-        "ABC 的加密结果",
-        "XYZ 的加密结果",
-        "NANJING 的加密结果"
+        "第 1 组：本次骑行应付款为： 1.5 元。",
+        "第 2 组：本次骑行应付款为： 1.5 元。",
+        "第 3 组：本次骑行应付款为： 3.0 元。",
+        "第 4 组：本次骑行应付款为： 23.0 元。",
+        "第 5 组：本次骑行应付款为： 24.5 元。"
       ],
       "expected": [
-        "KHOOR",
-        "SBWKRQ",
-        "DEF",
-        "ABC",
-        "QDQMLQJ"
+        "本次骑行应付款为： 1.5 元。",
+        "本次骑行应付款为： 1.5 元。",
+        "本次骑行应付款为： 3.0 元。",
+        "本次骑行应付款为： 23.0 元。",
+        "本次骑行应付款为： 24.5 元。"
       ]
     },
     "pyodideOnly": true,
-    "expectedOutput": "KHOOR\nSBWKRQ\nDEF\nABC\nQDQMLQJ",
-    "fileLabel": "python-08-凯撒密码.py",
+    "expectedOutput": "本次骑行应付款为： 1.5 元。\n本次骑行应付款为： 1.5 元。\n本次骑行应付款为： 3.0 元。\n本次骑行应付款为： 23.0 元。\n本次骑行应付款为： 24.5 元。",
+    "fileLabel": "python-08-共享单车收费.py",
     "files": [
       {
         "label": "下载 .py 素材（程序填空）",
-        "href": "assets/labs/python/python-08-凯撒密码.py",
-        "filename": "python-08-凯撒密码.py",
+        "href": "assets/labs/python/python-08-共享单车收费.py",
+        "filename": "python-08-共享单车收费.py",
         "primary": true
       },
       {
         "label": "下载参考答案 .py",
-        "href": "assets/labs/python/python-08-凯撒密码-参考答案.py",
-        "filename": "python-08-凯撒密码-参考答案.py"
+        "href": "assets/labs/python/python-08-共享单车收费-参考答案.py",
+        "filename": "python-08-共享单车收费-参考答案.py"
       }
     ],
-    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\ndef encrypt(word):\n    ③\n    ②\n        result += chr(①)\n    return result\n\nwords = [\"HELLO\", \"PYTHON\", \"ABC\", \"XYZ\", \"NANJING\"]\nfor word in words:\n    print(encrypt(word))\n",
-    "answerCode": "def encrypt(word):\n    result = \"\"\n    for ch in word:\n        result += chr((ord(ch) - ord(\"A\") + 3) % 26 + ord(\"A\"))\n    return result\n\nwords = [\"HELLO\", \"PYTHON\", \"ABC\", \"XYZ\", \"NANJING\"]\nfor word in words:\n    print(encrypt(word))\n"
+    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\nrides = [(20, \"否\"), (30, \"否\"), (31, \"否\"), (60, \"是\"), (75, \"是\")]\nfor t, c in rides:\n    if ①:\n        m = t // 30 * 1.5\n    else:\n        m = (②) * 1.5\n    if c == \"是\":\n        m = ③\n    print(\"本次骑行应付款为：\", m, \"元。\")\n",
+    "answerCode": "rides = [(20, \"否\"), (30, \"否\"), (31, \"否\"), (60, \"是\"), (75, \"是\")]\nfor t, c in rides:\n    if t % 30 == 0:\n        m = t // 30 * 1.5\n    else:\n        m = (t // 30 + 1) * 1.5\n    if c == \"是\":\n        m = m + 20\n    print(\"本次骑行应付款为：\", m, \"元。\")\n"
   },
   {
-    "id": "py-arithseq",
+    "id": "py-electricity",
     "no": "09",
     "kind": "python",
     "kindLabel": "Python 操作题",
     "module": "python",
-    "title": "等差数列",
-    "tagline": "首项 3，公差 4 · 程序填空",
+    "title": "计算电费",
+    "tagline": "阶梯电价 · if / elif · 程序填空",
     "level": "基础",
-    "minutes": 10,
+    "minutes": 12,
     "points": 10,
-    "summary": "首项为 3、公差为 4 的等差数列，求第 10 项、第 20 项和前 20 项和等。",
-    "scenario": "一个等差数列的首项是 3，公差是 4，共有 20 项。请分别求出第 10 项、第 20 项和前 20 项的和，并输出首项与公差。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
+    "summary": "按阶梯电价计算 5 个不同用电量的电费。",
+    "scenario": "月用电量不超过 150 千瓦时的部分按 0.4 元/千瓦时；超过 150 到 400 的部分按 0.5 元/千瓦时；超过 400 的部分按 0.6 元/千瓦时。usage 中依次是 140、150、250、400、500，请补全程序并逐行输出“应交的电费是XX.X”。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
     "checkpoints": [
-      "第10项：39",
-      "第20项：79",
-      "前20项和：820",
-      "首项：3",
-      "公差：4"
+      "第 1 组：应交的电费是56.0",
+      "第 2 组：应交的电费是60.0",
+      "第 3 组：应交的电费是110.0",
+      "第 4 组：应交的电费是185.0",
+      "第 5 组：应交的电费是245.0"
     ],
     "guide": [
-      "第 n 项：a1 + (n - 1) × d。",
-      "前 n 项和：(首项 + 末项) × 项数 ÷ 2。",
-      "按题目顺序输出五行：第10项、第20项、前20项和、首项、公差。"
+      "先判断用电量在哪一档。",
+      "第二档要加上第一档 150 度的电费；第三档要加前两档的电费。",
+      "用 f-string 的 :.1f 保留一位小数。"
     ],
     "hints": [
-      "末项 a20 = 3 + (20-1)×4。",
-      "前20项和 = 20 × (3 + 79) ÷ 2 = 820。"
+      "150 度属于第一档，400 度属于第二档。",
+      "第三档不是全部按 0.6 元计算，而是分段相加。"
     ],
     "grader": {
       "mode": "lines",
       "labels": [
-        "第10项：39",
-        "第20项：79",
-        "前20项和：820",
-        "首项：3",
-        "公差：4"
+        "第 1 组：应交的电费是56.0",
+        "第 2 组：应交的电费是60.0",
+        "第 3 组：应交的电费是110.0",
+        "第 4 组：应交的电费是185.0",
+        "第 5 组：应交的电费是245.0"
       ],
       "expected": [
-        "第10项：39",
-        "第20项：79",
-        "前20项和：820",
-        "首项：3",
-        "公差：4"
+        "应交的电费是56.0",
+        "应交的电费是60.0",
+        "应交的电费是110.0",
+        "应交的电费是185.0",
+        "应交的电费是245.0"
       ]
     },
     "pyodideOnly": true,
-    "expectedOutput": "第10项：39\n第20项：79\n前20项和：820\n首项：3\n公差：4",
-    "fileLabel": "python-09-等差数列.py",
+    "expectedOutput": "应交的电费是56.0\n应交的电费是60.0\n应交的电费是110.0\n应交的电费是185.0\n应交的电费是245.0",
+    "fileLabel": "python-09-计算电费.py",
     "files": [
       {
         "label": "下载 .py 素材（程序填空）",
-        "href": "assets/labs/python/python-09-等差数列.py",
-        "filename": "python-09-等差数列.py",
+        "href": "assets/labs/python/python-09-计算电费.py",
+        "filename": "python-09-计算电费.py",
         "primary": true
       },
       {
         "label": "下载参考答案 .py",
-        "href": "assets/labs/python/python-09-等差数列-参考答案.py",
-        "filename": "python-09-等差数列-参考答案.py"
+        "href": "assets/labs/python/python-09-计算电费-参考答案.py",
+        "filename": "python-09-计算电费-参考答案.py"
       }
     ],
-    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\na1 = 3\nd = 4\nn = 20\nprint(f\"第10项：{①}\")\nprint(f\"第20项：{②}\")\nprint(f\"前20项和：{③}\")\nprint(f\"首项：{a1}\")\nprint(f\"公差：{d}\")\n",
-    "answerCode": "a1 = 3\nd = 4\nn = 20\nprint(f\"第10项：{a1 + 9 * d}\")\nprint(f\"第20项：{a1 + 19 * d}\")\nprint(f\"前20项和：{n * (a1 + (a1 + (n - 1) * d)) // 2}\")\nprint(f\"首项：{a1}\")\nprint(f\"公差：{d}\")\n"
+    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\nusage = [140, 150, 250, 400, 500]\nfor n in usage:\n    if ①:\n        s = n * 0.4\n    elif ②:\n        s = (n - 150) * 0.5 + 150 * 0.4\n    ④\n        s = ③ + 250 * 0.5 + 150 * 0.4\n    print(f\"应交的电费是{s:.1f}\")\n",
+    "answerCode": "usage = [140, 150, 250, 400, 500]\nfor n in usage:\n    if n <= 150:\n        s = n * 0.4\n    elif n <= 400:\n        s = (n - 150) * 0.5 + 150 * 0.4\n    else:\n        s = (n - 400) * 0.6 + 250 * 0.5 + 150 * 0.4\n    print(f\"应交的电费是{s:.1f}\")\n"
   },
   {
-    "id": "py-reverse",
+    "id": "py-bus-count",
     "no": "10",
     "kind": "python",
     "kindLabel": "Python 操作题",
     "module": "python",
-    "title": "数字反转",
-    "tagline": "倒着读，再判断回文 · 程序填空",
-    "level": "进阶",
-    "minutes": 15,
+    "title": "租车数量",
+    "tagline": "每车载 m−1 名学生 · 向上取整 · 程序填空",
+    "level": "基础",
+    "minutes": 10,
     "points": 10,
-    "summary": "对 4 个正整数求数字反转，判断它是否为回文数，并统计回文数个数。",
-    "scenario": "把一个正整数的各位数字倒过来读，得到它的逆序数（去掉前导 0）。如果原数和逆序数相等，它就是回文数。请处理 12321、12345、1002、505。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
+    "summary": "每辆大巴留 1 个老师座位，计算 5 组学生人数需要租多少辆车。",
+    "scenario": "春游的学生人数为 n，每辆大巴可坐 m 人，每辆车必须留一个座位给老师，所以每辆最多坐 m−1 名学生。trips 中是五组 (学生人数, 大巴座位数)：(45,60)、(60,60)、(100,53)、(60,61)、(120,41)。请补全程序，逐行输出“需要租车 数量 辆”。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
     "checkpoints": [
-      "12321 的数字反转与判断",
-      "12345 的数字反转与判断",
-      "1002 的数字反转与判断",
-      "505 的数字反转与判断",
-      "回文数个数：2"
+      "第 1 组：需要租车 1 辆",
+      "第 2 组：需要租车 2 辆",
+      "第 3 组：需要租车 2 辆",
+      "第 4 组：需要租车 1 辆",
+      "第 5 组：需要租车 3 辆"
     ],
     "guide": [
-      "将整数转成字符串，用切片 [::-1] 反转。",
-      "用 int() 把反转后的字符串变回整数，去掉前导 0。",
-      "比较原数与逆序数判断是否为回文数。",
-      "逐行输出 4 条信息，最后输出回文数个数。"
+      "每辆车有一个老师座位，学生容量是 m−1 人。",
+      "如果学生人数正好能被容量整除，直接相除；否则还要加 1 辆。",
+      "用 % 判断能否整除，用 // 做整数除法。"
     ],
     "hints": [
-      "str(1002)[::-1] 是 '2001'；str(505)[::-1] 是 '505'。",
-      "先 int() 再比较，避免前导 0 影响字符串比较。"
+      "45 人、每车坐 60 人时，学生容量是 59，需要 1 辆。",
+      "60 人、容量 59 时，要租 2 辆，不是 1 辆。"
     ],
     "grader": {
       "mode": "lines",
       "labels": [
-        "12321 的数字反转与判断",
-        "12345 的数字反转与判断",
-        "1002 的数字反转与判断",
-        "505 的数字反转与判断",
-        "回文数个数：2"
+        "第 1 组：需要租车 1 辆",
+        "第 2 组：需要租车 2 辆",
+        "第 3 组：需要租车 2 辆",
+        "第 4 组：需要租车 1 辆",
+        "第 5 组：需要租车 3 辆"
       ],
       "expected": [
-        "12321→12321，是回文数",
-        "12345→54321，不是回文数",
-        "1002→2001，不是回文数",
-        "505→505，是回文数",
-        "回文数个数：2"
+        "需要租车 1 辆",
+        "需要租车 2 辆",
+        "需要租车 2 辆",
+        "需要租车 1 辆",
+        "需要租车 3 辆"
       ]
     },
     "pyodideOnly": true,
-    "expectedOutput": "12321→12321，是回文数\n12345→54321，不是回文数\n1002→2001，不是回文数\n505→505，是回文数\n回文数个数：2",
-    "fileLabel": "python-10-数字反转.py",
+    "expectedOutput": "需要租车 1 辆\n需要租车 2 辆\n需要租车 2 辆\n需要租车 1 辆\n需要租车 3 辆",
+    "fileLabel": "python-10-租车数量.py",
     "files": [
       {
         "label": "下载 .py 素材（程序填空）",
-        "href": "assets/labs/python/python-10-数字反转.py",
-        "filename": "python-10-数字反转.py",
+        "href": "assets/labs/python/python-10-租车数量.py",
+        "filename": "python-10-租车数量.py",
         "primary": true
       },
       {
         "label": "下载参考答案 .py",
-        "href": "assets/labs/python/python-10-数字反转-参考答案.py",
-        "filename": "python-10-数字反转-参考答案.py"
+        "href": "assets/labs/python/python-10-租车数量-参考答案.py",
+        "filename": "python-10-租车数量-参考答案.py"
       }
     ],
-    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\nnums = [12321, 12345, 1002, 505]\ncount = 0\nfor n in nums:\n    rev = ①\n    ok = ②\n    if ok:\n        ③\n    print(f\"{n}→{rev}，{'是' if ok else '不是'}回文数\")\nprint(f\"回文数个数：{count}\")\n",
-    "answerCode": "nums = [12321, 12345, 1002, 505]\ncount = 0\nfor n in nums:\n    rev = int(str(n)[::-1])\n    ok = n == rev\n    if ok:\n        count += 1\n    print(f\"{n}→{rev}，{'是' if ok else '不是'}回文数\")\nprint(f\"回文数个数：{count}\")\n"
+    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\ntrips = [(45, 60), (60, 60), (100, 53), (60, 61), (120, 41)]\nfor n, m in trips:\n    capacity = ①\n    if ②:\n        buses = n // capacity\n    else:\n        buses = ③\n    print(\"需要租车\", buses, \"辆\")\n",
+    "answerCode": "trips = [(45, 60), (60, 60), (100, 53), (60, 61), (120, 41)]\nfor n, m in trips:\n    capacity = m - 1\n    if n % capacity == 0:\n        buses = n // capacity\n    else:\n        buses = n // capacity + 1\n    print(\"需要租车\", buses, \"辆\")\n"
   },
   {
-    "id": "py-grade-count",
+    "id": "py-temp",
     "no": "11",
     "kind": "python",
     "kindLabel": "Python 操作题",
     "module": "python",
-    "title": "成绩等级统计",
-    "tagline": "if/elif 分级 + 统计 · 程序填空",
+    "title": "摄氏华氏转换",
+    "tagline": "cf / fc 两种方向 · if / else · 程序填空",
     "level": "基础",
-    "minutes": 12,
+    "minutes": 10,
     "points": 10,
-    "summary": "对 10 个成绩按优秀、良好、合格、待提高四级统计人数，并输出平均分。",
-    "scenario": "某次信息技术模拟测试的 10 个成绩为：95、82、76、58、91、64、88、73、49、100。请按 ≥90 优秀、≥75 良好、≥60 合格、其余待提高 统计人数，并输出平均分（保留 1 位小数）。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
+    "summary": "把 5 组温度在摄氏与华氏之间互转，结果保留一位小数。",
+    "scenario": "换算公式：华氏 = 摄氏 × 1.8 + 32；摄氏 = (华氏 − 32) ÷ 1.8。cases 中 \"cf\" 表示摄氏转华氏，\"fc\" 表示华氏转摄氏：(\"cf\",37)、(\"cf\",100)、(\"cf\",0)、(\"fc\",98.6)、(\"fc\",32)。请补全程序并逐行输出换算结果。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
     "checkpoints": [
-      "第1行：优秀：3",
-      "第2行：良好：3",
-      "第3行：合格：2",
-      "第4行：待提高：2",
-      "第5行：平均分：77.6"
+      "第 1 组：98.6",
+      "第 2 组：212.0",
+      "第 3 组：32.0",
+      "第 4 组：37.0",
+      "第 5 组：0.0"
     ],
     "guide": [
-      "遍历 scores 列表，用 if/elif/else 判断等级并分别计数。",
-      "平均分用 sum(scores)/len(scores)，保留 1 位小数。",
-      "按题目顺序输出四行人数，再输出平均分。"
+      "action 是方向：cf 用 F = C × 1.8 + 32；fc 用 C = (F−32) / 1.8。",
+      "判断方向时字符串要加引号。",
+      "用 round(...,1) 保留一位小数后输出。"
     ],
     "hints": [
-      "先判断最严格的条件（>=90），再判断 >=75 和 >=60。",
-      "字典或四个变量都可以用来保存各等级人数。"
+      "华氏转摄氏要先减 32，再除以 1.8。",
+      "0 摄氏度是 32.0 华氏度。"
     ],
     "grader": {
       "mode": "lines",
       "labels": [
-        "第1行：优秀：3",
-        "第2行：良好：3",
-        "第3行：合格：2",
-        "第4行：待提高：2",
-        "第5行：平均分：77.6"
+        "第 1 组：98.6",
+        "第 2 组：212.0",
+        "第 3 组：32.0",
+        "第 4 组：37.0",
+        "第 5 组：0.0"
       ],
       "expected": [
-        "优秀：3",
-        "良好：3",
-        "合格：2",
-        "待提高：2",
-        "平均分：77.6"
+        "98.6",
+        "212.0",
+        "32.0",
+        "37.0",
+        "0.0"
       ]
     },
     "pyodideOnly": true,
-    "expectedOutput": "优秀：3\n良好：3\n合格：2\n待提高：2\n平均分：77.6",
-    "fileLabel": "python-11-成绩等级统计.py",
+    "expectedOutput": "98.6\n212.0\n32.0\n37.0\n0.0",
+    "fileLabel": "python-11-摄氏华氏转换.py",
     "files": [
       {
         "label": "下载 .py 素材（程序填空）",
-        "href": "assets/labs/python/python-11-成绩等级统计.py",
-        "filename": "python-11-成绩等级统计.py",
+        "href": "assets/labs/python/python-11-摄氏华氏转换.py",
+        "filename": "python-11-摄氏华氏转换.py",
         "primary": true
       },
       {
         "label": "下载参考答案 .py",
-        "href": "assets/labs/python/python-11-成绩等级统计-参考答案.py",
-        "filename": "python-11-成绩等级统计-参考答案.py"
+        "href": "assets/labs/python/python-11-摄氏华氏转换-参考答案.py",
+        "filename": "python-11-摄氏华氏转换-参考答案.py"
       }
     ],
-    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\nscores = [95, 82, 76, 58, 91, 64, 88, 73, 49, 100]\nlevels = {\"优秀\": 0, \"良好\": 0, \"合格\": 0, \"待提高\": 0}\nfor s in scores:\n    if ①:\n        levels[\"优秀\"] += 1\n    elif ②:\n        levels[\"良好\"] += 1\n    elif ③:\n        levels[\"合格\"] += 1\n    else:\n        levels[\"待提高\"] += 1\nfor k in [\"优秀\", \"良好\", \"合格\", \"待提高\"]:\n    print(f\"{k}：{levels[k]}\")\nprint(f\"平均分：{④⑤}\")\n",
-    "answerCode": "scores = [95, 82, 76, 58, 91, 64, 88, 73, 49, 100]\nlevels = {\"优秀\": 0, \"良好\": 0, \"合格\": 0, \"待提高\": 0}\nfor s in scores:\n    if s >= 90:\n        levels[\"优秀\"] += 1\n    elif s >= 75:\n        levels[\"良好\"] += 1\n    elif s >= 60:\n        levels[\"合格\"] += 1\n    else:\n        levels[\"待提高\"] += 1\nfor k in [\"优秀\", \"良好\", \"合格\", \"待提高\"]:\n    print(f\"{k}：{levels[k]}\")\nprint(f\"平均分：{sum(scores) / len(scores):.1f}\")\n"
+    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\ncases = [(\"cf\", 37), (\"cf\", 100), (\"cf\", 0), (\"fc\", 98.6), (\"fc\", 32)]\nfor action, data in cases:\n    if ①:\n        print(round(②, 1))\n    else:\n        print(round(③, 1))\n",
+    "answerCode": "cases = [(\"cf\", 37), (\"cf\", 100), (\"cf\", 0), (\"fc\", 98.6), (\"fc\", 32)]\nfor action, data in cases:\n    if action == \"cf\":\n        print(round(data * 1.8 + 32, 1))\n    else:\n        print(round((data - 32) / 1.8, 1))\n"
   },
   {
-    "id": "py-gcd-lcm",
+    "id": "py-list-max",
     "no": "12",
     "kind": "python",
     "kindLabel": "Python 操作题",
     "module": "python",
-    "title": "最大公约数与最小公倍数",
-    "tagline": "辗转相除法 · 程序填空",
-    "level": "进阶",
-    "minutes": 15,
+    "title": "列表最大数",
+    "tagline": "擂台法找最大 · 双重循环 · 程序填空",
+    "level": "基础",
+    "minutes": 10,
     "points": 10,
-    "summary": "对 5 组正整数求最大公约数和最小公倍数，每组一行。",
-    "scenario": "给出 5 组数：(12, 18)、(24, 36)、(15, 25)、(7, 13)、(48, 18)。请对每组求出最大公约数和最小公倍数，并按“a和b：最大公约数g，最小公倍数l”的格式逐行输出。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
+    "summary": "用“擂台法”分别求 5 个列表中的最大值。",
+    "scenario": "groups 中有 5 个整数列表：[2,9,4]、[15,3,11]、[7,21,18]、[100,99,101]、[5,5,4]。用擂台法：先把列表第一个数当作最大值，再逐个比较并更新，最后输出最大值。请补全程序。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
     "checkpoints": [
-      "第1行：12和18：最大公约数6，最小公倍数36",
-      "第2行：24和36：最大公约数12，最小公倍数72",
-      "第3行：15和25：最大公约数5，最小公倍数75",
-      "第4行：7和13：最大公约数1，最小公倍数91",
-      "第5行：48和18：最大公约数6，最小公倍数144"
+      "第 1 组：9",
+      "第 2 组：15",
+      "第 3 组：21",
+      "第 4 组：101",
+      "第 5 组：5"
     ],
     "guide": [
-      "用辗转相除法求最大公约数：x, y = y, x % y。",
-      "两数最小公倍数 = a × b ÷ 最大公约数。",
-      "遍历 pairs 列表，每组输出一行。"
+      "把每组的第一个数作为“擂主” maxx。",
+      "用 for 循环依次取出组里的每个数 k，和 maxx 比较。",
+      "若 k 比 maxx 大，就把 maxx 更新为 k；一组结束后输出 maxx。"
     ],
     "hints": [
-      "循环结束时 x 就是最大公约数。",
-      "先算最大公约数，再算最小公倍数。"
+      "内层循环不能用 max( ) 代替，否则没有用到擂台法。",
+      "几个数可能相等，不要用 > 之外把 maxx 替换成更小的值。"
     ],
     "grader": {
       "mode": "lines",
       "labels": [
-        "第1行：12和18：最大公约数6，最小公倍数36",
-        "第2行：24和36：最大公约数12，最小公倍数72",
-        "第3行：15和25：最大公约数5，最小公倍数75",
-        "第4行：7和13：最大公约数1，最小公倍数91",
-        "第5行：48和18：最大公约数6，最小公倍数144"
+        "第 1 组：9",
+        "第 2 组：15",
+        "第 3 组：21",
+        "第 4 组：101",
+        "第 5 组：5"
       ],
       "expected": [
-        "12和18：最大公约数6，最小公倍数36",
-        "24和36：最大公约数12，最小公倍数72",
-        "15和25：最大公约数5，最小公倍数75",
-        "7和13：最大公约数1，最小公倍数91",
-        "48和18：最大公约数6，最小公倍数144"
+        "9",
+        "15",
+        "21",
+        "101",
+        "5"
       ]
     },
     "pyodideOnly": true,
-    "expectedOutput": "12和18：最大公约数6，最小公倍数36\n24和36：最大公约数12，最小公倍数72\n15和25：最大公约数5，最小公倍数75\n7和13：最大公约数1，最小公倍数91\n48和18：最大公约数6，最小公倍数144",
-    "fileLabel": "python-12-最大公约数与最小公倍数.py",
+    "expectedOutput": "9\n15\n21\n101\n5",
+    "fileLabel": "python-12-列表最大数.py",
     "files": [
       {
         "label": "下载 .py 素材（程序填空）",
-        "href": "assets/labs/python/python-12-最大公约数与最小公倍数.py",
-        "filename": "python-12-最大公约数与最小公倍数.py",
+        "href": "assets/labs/python/python-12-列表最大数.py",
+        "filename": "python-12-列表最大数.py",
         "primary": true
       },
       {
         "label": "下载参考答案 .py",
-        "href": "assets/labs/python/python-12-最大公约数与最小公倍数-参考答案.py",
-        "filename": "python-12-最大公约数与最小公倍数-参考答案.py"
+        "href": "assets/labs/python/python-12-列表最大数-参考答案.py",
+        "filename": "python-12-列表最大数-参考答案.py"
       }
     ],
-    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\npairs = [(12, 18), (24, 36), (15, 25), (7, 13), (48, 18)]\nfor a, b in pairs:\n    x, y = a, b\n    ①\n        ②\n    g = x\n    l = ③\n    print(f\"{a}和{b}：最大公约数{g}，最小公倍数{l}\")\n",
-    "answerCode": "pairs = [(12, 18), (24, 36), (15, 25), (7, 13), (48, 18)]\nfor a, b in pairs:\n    x, y = a, b\n    while y:\n        x, y = y, x % y\n    g = x\n    l = a * b // g\n    print(f\"{a}和{b}：最大公约数{g}，最小公倍数{l}\")\n"
+    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\ngroups = [[2, 9, 4], [15, 3, 11], [7, 21, 18], [100, 99, 101], [5, 5, 4]]\nfor group in groups:\n    maxx = group[0]\n    ①\n        if maxx < k:\n            ②\n    ③\n",
+    "answerCode": "groups = [[2, 9, 4], [15, 3, 11], [7, 21, 18], [100, 99, 101], [5, 5, 4]]\nfor group in groups:\n    maxx = group[0]\n    for k in group:\n        if maxx < k:\n            maxx = k\n    print(maxx)\n"
   },
   {
-    "id": "py-leap-year",
+    "id": "py-taxi",
     "no": "13",
     "kind": "python",
     "kindLabel": "Python 操作题",
     "module": "python",
-    "title": "闰年判断",
-    "tagline": "分支 + 取余 · 程序填空",
+    "title": "出租车计费",
+    "tagline": "三段计费 · if / elif · 程序填空",
     "level": "基础",
-    "minutes": 10,
+    "minutes": 12,
     "points": 10,
-    "summary": "按“能被4整除且不能被100整除，或能被400整除”的规则判断 5 个年份。",
-    "scenario": "用闰年规则判断 1900、2000、2004、2026、2028 这 5 个年份，每个年份一行，输出“年份：闰年”或“年份：平年”。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
+    "summary": "按出租车分段计价规则，计算 5 个路程的费用。",
+    "scenario": "3 公里以内（含 3 公里）8 元；超过 3 公里到 10 公里（含 10 公里）的部分每公里 1.8 元；超过 10 公里的部分每公里 2.4 元。distances 中依次是 2.4、3、10、15、8 公里，请补全程序并逐行输出车费（保留一位小数）。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
     "checkpoints": [
-      "第1行：1900：平年",
-      "第2行：2000：闰年",
-      "第3行：2004：闰年",
-      "第4行：2026：平年",
-      "第5行：2028：闰年"
+      "第 1 组：8.0",
+      "第 2 组：8.0",
+      "第 3 组：20.6",
+      "第 4 组：32.6",
+      "第 5 组：17.0"
     ],
     "guide": [
-      "遍历 years 列表。",
-      "闰年条件：(y % 4 == 0 and y % 100 != 0) or y % 400 == 0。",
-      "根据条件输出“闰年”或“平年”。"
+      "先判断路程在哪个区间。",
+      "超过 3 公里到 10 公里：8 + (w−3)×1.8。",
+      "超过 10 公里：前 3 公里 8 元 + 7 公里 ×1.8 + 超出部分 ×2.4。"
     ],
     "hints": [
-      "1900 能被 100 整除但不能被 400 整除，所以不是闰年。",
-      "不要漏掉 y % 400 == 0 这一支。"
+      "10 公里仍然属于第二档。",
+      "输出只有数字，保留一位小数。"
     ],
     "grader": {
       "mode": "lines",
       "labels": [
-        "第1行：1900：平年",
-        "第2行：2000：闰年",
-        "第3行：2004：闰年",
-        "第4行：2026：平年",
-        "第5行：2028：闰年"
+        "第 1 组：8.0",
+        "第 2 组：8.0",
+        "第 3 组：20.6",
+        "第 4 组：32.6",
+        "第 5 组：17.0"
       ],
       "expected": [
-        "1900：平年",
-        "2000：闰年",
-        "2004：闰年",
-        "2026：平年",
-        "2028：闰年"
+        "8.0",
+        "8.0",
+        "20.6",
+        "32.6",
+        "17.0"
       ]
     },
     "pyodideOnly": true,
-    "expectedOutput": "1900：平年\n2000：闰年\n2004：闰年\n2026：平年\n2028：闰年",
-    "fileLabel": "python-13-闰年判断.py",
+    "expectedOutput": "8.0\n8.0\n20.6\n32.6\n17.0",
+    "fileLabel": "python-13-出租车计费.py",
     "files": [
       {
         "label": "下载 .py 素材（程序填空）",
-        "href": "assets/labs/python/python-13-闰年判断.py",
-        "filename": "python-13-闰年判断.py",
+        "href": "assets/labs/python/python-13-出租车计费.py",
+        "filename": "python-13-出租车计费.py",
         "primary": true
       },
       {
         "label": "下载参考答案 .py",
-        "href": "assets/labs/python/python-13-闰年判断-参考答案.py",
-        "filename": "python-13-闰年判断-参考答案.py"
+        "href": "assets/labs/python/python-13-出租车计费-参考答案.py",
+        "filename": "python-13-出租车计费-参考答案.py"
       }
     ],
-    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\nyears = [1900, 2000, 2004, 2026, 2028]\nfor y in years:\n    if ①:\n        print(f\"{y}：闰年\")\n    else:\n        print(f\"{y}：平年\")\n",
-    "answerCode": "years = [1900, 2000, 2004, 2026, 2028]\nfor y in years:\n    if (y % 4 == 0 and y % 100 != 0) or y % 400 == 0:\n        print(f\"{y}：闰年\")\n    else:\n        print(f\"{y}：平年\")\n"
+    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\ndistances = [2.4, 3, 10, 15, 8]\nfor w in distances:\n    if ①:\n        s = 8\n    elif ②:\n        s = 8 + (w - 3) * 1.8\n    else:\n        s = 8 + 7 * 1.8 + ③\n    ④\n",
+    "answerCode": "distances = [2.4, 3, 10, 15, 8]\nfor w in distances:\n    if w <= 3:\n        s = 8\n    elif w <= 10:\n        s = 8 + (w - 3) * 1.8\n    else:\n        s = 8 + 7 * 1.8 + (w - 10) * 2.4\n    print(\"%.1f\" % s)\n"
   },
   {
-    "id": "py-dedupe",
+    "id": "py-factorial",
     "no": "14",
     "kind": "python",
     "kindLabel": "Python 操作题",
     "module": "python",
-    "title": "列表去重排序",
-    "tagline": "保留首次出现 + 升序 · 程序填空",
+    "title": "求n!",
+    "tagline": "循环累积 · 0! = 1 · 程序填空",
     "level": "基础",
-    "minutes": 12,
+    "minutes": 10,
     "points": 10,
-    "summary": "对列表去重（保留首次出现顺序）、升序排序，并输出元素个数、最大值和最小值。",
-    "scenario": "给定列表 data = [12, 5, 12, 7, 5, 9, 1]。请输出去重后的列表（保留首次出现顺序）、升序后的列表、元素个数、最大值和最小值。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
+    "summary": "用循环分别求 0、1、3、5、6 的阶乘。",
+    "scenario": "n! = 1×2×…×n，并规定 0! = 1。程序依次计算 [0, 1, 3, 5, 6] 的阶乘，请补全程序并逐行输出结果。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
     "checkpoints": [
-      "第1行：去重后：12 5 7 9 1",
-      "第2行：升序：1 5 7 9 12",
-      "第3行：元素个数：5",
-      "第4行：最大值：12",
-      "第5行：最小值：1"
+      "第 1 组：1",
+      "第 2 组：1",
+      "第 3 组：6",
+      "第 4 组：120",
+      "第 5 组：720"
     ],
     "guide": [
-      "用循环和 not in 构造 unique 列表，保留首次出现的元素。",
-      "用 sorted(unique) 生成升序列表。",
-      "分别用 len、max、min 输出统计值。"
+      "先把阶乘结果 f 设为 1。",
+      "依次乘上 1、2、…、num；range 的终点要写成 num + 1。",
+      "0! 不进入循环，结果仍然是 1。"
     ],
     "hints": [
-      "不能直接把 set 转回列表，否则首次出现的顺序可能丢失。",
-      "输出列表时用 join 拼成一行，数字之间用空格。"
+      "不要从 0 开始乘，否则结果会变成 0。",
+      "f *= i 等价于 f = f * i。"
     ],
     "grader": {
       "mode": "lines",
       "labels": [
-        "第1行：去重后：12 5 7 9 1",
-        "第2行：升序：1 5 7 9 12",
-        "第3行：元素个数：5",
-        "第4行：最大值：12",
-        "第5行：最小值：1"
+        "第 1 组：1",
+        "第 2 组：1",
+        "第 3 组：6",
+        "第 4 组：120",
+        "第 5 组：720"
       ],
       "expected": [
-        "去重后：12 5 7 9 1",
-        "升序：1 5 7 9 12",
-        "元素个数：5",
-        "最大值：12",
-        "最小值：1"
+        "1",
+        "1",
+        "6",
+        "120",
+        "720"
       ]
     },
     "pyodideOnly": true,
-    "expectedOutput": "去重后：12 5 7 9 1\n升序：1 5 7 9 12\n元素个数：5\n最大值：12\n最小值：1",
-    "fileLabel": "python-14-列表去重排序.py",
+    "expectedOutput": "1\n1\n6\n120\n720",
+    "fileLabel": "python-14-求n!.py",
     "files": [
       {
         "label": "下载 .py 素材（程序填空）",
-        "href": "assets/labs/python/python-14-列表去重排序.py",
-        "filename": "python-14-列表去重排序.py",
+        "href": "assets/labs/python/python-14-求n!.py",
+        "filename": "python-14-求n!.py",
         "primary": true
       },
       {
         "label": "下载参考答案 .py",
-        "href": "assets/labs/python/python-14-列表去重排序-参考答案.py",
-        "filename": "python-14-列表去重排序-参考答案.py"
+        "href": "assets/labs/python/python-14-求n!-参考答案.py",
+        "filename": "python-14-求n!-参考答案.py"
       }
     ],
-    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\ndata = [12, 5, 12, 7, 5, 9, 1]\nunique = []\nfor x in data:\n    if ①:\n        ②\nordered = ③\nprint(\"去重后：\" + \" \".join(map(str, unique)))\nprint(\"升序：\" + \" \".join(map(str, ordered)))\nprint(f\"元素个数：{len(ordered)}\")\nprint(f\"最大值：{④}\")\nprint(f\"最小值：{⑤}\")\n",
-    "answerCode": "data = [12, 5, 12, 7, 5, 9, 1]\nunique = []\nfor x in data:\n    if x not in unique:\n        unique.append(x)\nordered = sorted(unique)\nprint(\"去重后：\" + \" \".join(map(str, unique)))\nprint(\"升序：\" + \" \".join(map(str, ordered)))\nprint(f\"元素个数：{len(ordered)}\")\nprint(f\"最大值：{max(ordered)}\")\nprint(f\"最小值：{min(ordered)}\")\n"
+    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\nfor num in ①:\n    f = 1\n    for i in ②:\n        ③\n    print(f)\n",
+    "answerCode": "for num in [0, 1, 3, 5, 6]:\n    f = 1\n    for i in range(1, num + 1):\n        f *= i\n    print(f)\n"
   },
   {
-    "id": "py-char-count",
+    "id": "py-narcissistic",
     "no": "15",
     "kind": "python",
     "kindLabel": "Python 操作题",
     "module": "python",
-    "title": "统计字符",
-    "tagline": "分类统计字母、数字、空格 · 程序填空",
+    "title": "水仙花数",
+    "tagline": "三位数拆位 · 立方和比较 · 程序填空",
     "level": "基础",
-    "minutes": 10,
+    "minutes": 12,
     "points": 10,
-    "summary": "统计字符串中的字母、数字、空格和其他字符，并输出总字符数。",
-    "scenario": "对字符串 text = \"Hello, NJ 2026!\" 逐字符分类统计：英文字母、数字、空格和其他字符各有多少个，最后输出总字符数。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
+    "summary": "用循环找出 100～999 的所有水仙花数。",
+    "scenario": "水仙花数是指各位数字的立方和等于本身的 3 位数，例如 153 = 1³+5³+3³。请补全程序，第一行输出“所有水仙花数:”，之后每行输出一个符合条件的数。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
     "checkpoints": [
-      "第1行：字母个数：7",
-      "第2行：数字个数：4",
-      "第3行：空格个数：2",
-      "第4行：其他字符个数：2",
-      "第5行：总字符数：15"
+      "第 1 组：所有水仙花数:",
+      "第 2 组：153",
+      "第 3 组：370",
+      "第 4 组：371",
+      "第 5 组：407"
     ],
     "guide": [
-      "遍历 text 中的每个字符 ch。",
-      "用 if/elif 分别判断字母、数字、空格，剩余的归为其他字符。",
-      "按“字母、数字、空格、其他、总字符数”的顺序输出。"
+      "三位数的范围是 100 到 999，因此 range 的终点写 1000。",
+      "百位：x // 100；十位：(x // 10) % 10；个位：x % 10。",
+      "把三个数字的立方和与 x 比较，相等就输出 x。"
     ],
     "hints": [
-      "判断字母要覆盖大小写两种情况。",
-      "空格字符写作 \" \"（英文双引号里留一个空格）。"
+      "range(100, 1000) 包含 100、不包含 1000。",
+      "== 比较是否相等，= 是赋值。"
     ],
     "grader": {
       "mode": "lines",
       "labels": [
-        "第1行：字母个数：7",
-        "第2行：数字个数：4",
-        "第3行：空格个数：2",
-        "第4行：其他字符个数：2",
-        "第5行：总字符数：15"
+        "第 1 组：所有水仙花数:",
+        "第 2 组：153",
+        "第 3 组：370",
+        "第 4 组：371",
+        "第 5 组：407"
       ],
       "expected": [
-        "字母个数：7",
-        "数字个数：4",
-        "空格个数：2",
-        "其他字符个数：2",
-        "总字符数：15"
+        "所有水仙花数:",
+        "153",
+        "370",
+        "371",
+        "407"
       ]
     },
     "pyodideOnly": true,
-    "expectedOutput": "字母个数：7\n数字个数：4\n空格个数：2\n其他字符个数：2\n总字符数：15",
-    "fileLabel": "python-15-统计字符.py",
+    "expectedOutput": "所有水仙花数:\n153\n370\n371\n407",
+    "fileLabel": "python-15-水仙花数.py",
     "files": [
       {
         "label": "下载 .py 素材（程序填空）",
-        "href": "assets/labs/python/python-15-统计字符.py",
-        "filename": "python-15-统计字符.py",
+        "href": "assets/labs/python/python-15-水仙花数.py",
+        "filename": "python-15-水仙花数.py",
         "primary": true
       },
       {
         "label": "下载参考答案 .py",
-        "href": "assets/labs/python/python-15-统计字符-参考答案.py",
-        "filename": "python-15-统计字符-参考答案.py"
+        "href": "assets/labs/python/python-15-水仙花数-参考答案.py",
+        "filename": "python-15-水仙花数-参考答案.py"
       }
     ],
-    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\ntext = \"Hello, NJ 2026!\"\nletters = digits = spaces = others = 0\nfor ch in text:\n    if ①:\n        ④\n    elif ②:\n        digits += 1\n    elif ③:\n        spaces += 1\n    else:\n        others += 1\nprint(f\"字母个数：{letters}\")\nprint(f\"数字个数：{digits}\")\nprint(f\"空格个数：{spaces}\")\nprint(f\"其他字符个数：{others}\")\nprint(f\"总字符数：{⑤}\")\n",
-    "answerCode": "text = \"Hello, NJ 2026!\"\nletters = digits = spaces = others = 0\nfor ch in text:\n    if (\"a\" <= ch <= \"z\") or (\"A\" <= ch <= \"Z\"):\n        letters += 1\n    elif \"0\" <= ch <= \"9\":\n        digits += 1\n    elif ch == \" \":\n        spaces += 1\n    else:\n        others += 1\nprint(f\"字母个数：{letters}\")\nprint(f\"数字个数：{digits}\")\nprint(f\"空格个数：{spaces}\")\nprint(f\"其他字符个数：{others}\")\nprint(f\"总字符数：{len(text)}\")\n"
+    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\nprint(\"所有水仙花数:\")\nfor x in range(100, ①):\n    b = ②\n    s = (x // 10) % 10\n    g = ③\n    if x == ④:\n        print(x)\n",
+    "answerCode": "print(\"所有水仙花数:\")\nfor x in range(100, 1000):\n    b = x // 100\n    s = (x // 10) % 10\n    g = x % 10\n    if x == b ** 3 + s ** 3 + g ** 3:\n        print(x)\n"
   },
   {
-    "id": "py-meter",
+    "id": "py-odd-even-sum",
     "no": "16",
     "kind": "python",
     "kindLabel": "Python 操作题",
     "module": "python",
-    "title": "米尺转换",
-    "tagline": "米数 × 3 = 市尺 · 程序填空",
+    "title": "奇偶求和",
+    "tagline": "遍历并分类累加 · 双重循环 · 程序填空",
     "level": "基础",
-    "minutes": 10,
+    "minutes": 12,
     "points": 10,
-    "summary": "把 5 个以米为单位的长度换算成市尺（1 米 = 3 市尺）。",
-    "scenario": "1 米 = 3 市尺。请把列表 [1.2, 2.5, 0.8, 3.0, 1.6] 中的米数依次换算成市尺，每个结果保留 1 位小数，输出格式：<米数>米=<市尺数>市尺。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
+    "summary": "给出 5 组整数，分别求每组中所有偶数的和与所有奇数的和。",
+    "scenario": "groups 中有 5 组整数：[2,1,5,3,6]、[1,2,3,4]、[7]、[0,2,4]、[5,5,5]。请补全程序，对每组数分别求出偶数的和与奇数的和，并按“偶数和为： … 奇数和为： …”输出。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
     "checkpoints": [
-      "第1行：1.2米=3.6市尺",
-      "第2行：2.5米=7.5市尺",
-      "第3行：0.8米=2.4市尺",
-      "第4行：3.0米=9.0市尺",
-      "第5行：1.6米=4.8市尺"
+      "第 1 组：偶数和为： 8 奇数和为： 9",
+      "第 2 组：偶数和为： 6 奇数和为： 4",
+      "第 3 组：偶数和为： 0 奇数和为： 7",
+      "第 4 组：偶数和为： 6 奇数和为： 0",
+      "第 5 组：偶数和为： 0 奇数和为： 15"
     ],
     "guide": [
-      "遍历 meters 列表。",
-      "市尺数 = 米数 × 3。",
-      "用 f-string 的 :.1f 保留 1 位小数。"
+      "每处理一组数之前，把偶数和 even、奇数和 odd 都重置为 0。",
+      "用 a % 2 是否为 0 判断偶数。",
+      "每遇到一个数，按奇偶加到对应的和里；一组结束后输出两个和。"
     ],
     "hints": [
-      "“米尺转换”是 1 米 = 3 市尺，不是 3.33。",
-      "最小数 0.8 转换后是 2.4，不是 2.4000000000000004。"
+      "0 是偶数。",
+      "每换到下一组时，要重新把 even、odd 设为 0。"
     ],
     "grader": {
       "mode": "lines",
       "labels": [
-        "第1行：1.2米=3.6市尺",
-        "第2行：2.5米=7.5市尺",
-        "第3行：0.8米=2.4市尺",
-        "第4行：3.0米=9.0市尺",
-        "第5行：1.6米=4.8市尺"
+        "第 1 组：偶数和为： 8 奇数和为： 9",
+        "第 2 组：偶数和为： 6 奇数和为： 4",
+        "第 3 组：偶数和为： 0 奇数和为： 7",
+        "第 4 组：偶数和为： 6 奇数和为： 0",
+        "第 5 组：偶数和为： 0 奇数和为： 15"
       ],
       "expected": [
-        "1.2米=3.6市尺",
-        "2.5米=7.5市尺",
-        "0.8米=2.4市尺",
-        "3.0米=9.0市尺",
-        "1.6米=4.8市尺"
+        "偶数和为： 8 奇数和为： 9",
+        "偶数和为： 6 奇数和为： 4",
+        "偶数和为： 0 奇数和为： 7",
+        "偶数和为： 6 奇数和为： 0",
+        "偶数和为： 0 奇数和为： 15"
       ]
     },
     "pyodideOnly": true,
-    "expectedOutput": "1.2米=3.6市尺\n2.5米=7.5市尺\n0.8米=2.4市尺\n3.0米=9.0市尺\n1.6米=4.8市尺",
-    "fileLabel": "python-16-米尺转换.py",
+    "expectedOutput": "偶数和为： 8 奇数和为： 9\n偶数和为： 6 奇数和为： 4\n偶数和为： 0 奇数和为： 7\n偶数和为： 6 奇数和为： 0\n偶数和为： 0 奇数和为： 15",
+    "fileLabel": "python-16-奇偶求和.py",
     "files": [
       {
         "label": "下载 .py 素材（程序填空）",
-        "href": "assets/labs/python/python-16-米尺转换.py",
-        "filename": "python-16-米尺转换.py",
+        "href": "assets/labs/python/python-16-奇偶求和.py",
+        "filename": "python-16-奇偶求和.py",
         "primary": true
       },
       {
         "label": "下载参考答案 .py",
-        "href": "assets/labs/python/python-16-米尺转换-参考答案.py",
-        "filename": "python-16-米尺转换-参考答案.py"
+        "href": "assets/labs/python/python-16-奇偶求和-参考答案.py",
+        "filename": "python-16-奇偶求和-参考答案.py"
       }
     ],
-    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\nmeters = [1.2, 2.5, 0.8, 3.0, 1.6]\nfor m in meters:\n    chi = ①\n    print(f\"{m}米={chi②}市尺\")\n",
-    "answerCode": "meters = [1.2, 2.5, 0.8, 3.0, 1.6]\nfor m in meters:\n    chi = m * 3\n    print(f\"{m}米={chi:.1f}市尺\")\n"
+    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\ngroups = [[2, 1, 5, 3, 6], [1, 2, 3, 4], [7], [0, 2, 4], [5, 5, 5]]\nfor group in groups:\n    even = 0\n    odd = 0\n    for a in group:\n        if ①:\n            ②\n        else:\n            ③\n    print(\"偶数和为：\", even, \"奇数和为：\", odd)\n",
+    "answerCode": "groups = [[2, 1, 5, 3, 6], [1, 2, 3, 4], [7], [0, 2, 4], [5, 5, 5]]\nfor group in groups:\n    even = 0\n    odd = 0\n    for a in group:\n        if a % 2 == 0:\n            even += a\n        else:\n            odd += a\n    print(\"偶数和为：\", even, \"奇数和为：\", odd)\n"
   },
   {
-    "id": "py-size",
+    "id": "py-sum-100",
     "no": "17",
     "kind": "python",
     "kindLabel": "Python 操作题",
     "module": "python",
-    "title": "中国尺码",
-    "tagline": "按身高分 S/M/L/XL · 程序填空",
+    "title": "1~100的和",
+    "tagline": "从 1 累加到 n · for 循环 · 程序填空",
     "level": "基础",
     "minutes": 10,
     "points": 10,
-    "summary": "根据身高给出校服尺码：<160 为 S，160～169 为 M，170～179 为 L，其余为 XL。",
-    "scenario": "校服尺码按身高推荐：身高 <160cm 为 S；160≤身高<170cm 为 M；170≤身高<180cm 为 L；其余为 XL。请对 [152, 158, 165, 172, 181] 输出“身高cm：尺码”。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
+    "summary": "用循环求 1+2+…+n，分别计算 n=20、40、60、80、100 的结果。",
+    "scenario": "请补全程序，用循环分别求出 1 到 n 的和，n 依次取 limits 中的 20、40、60、80、100，并按“1~n的和是：结果”逐行输出（n 换成对应的数）。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
     "checkpoints": [
-      "第1行：152cm：S",
-      "第2行：158cm：S",
-      "第3行：165cm：M",
-      "第4行：172cm：L",
-      "第5行：181cm：XL"
+      "第 1 组：1~20的和是：210",
+      "第 2 组：1~40的和是：820",
+      "第 3 组：1~60的和是：1830",
+      "第 4 组：1~80的和是：3240",
+      "第 5 组：1~100的和是：5050"
     ],
     "guide": [
-      "遍历 heights 列表，用 if/elif/else 分段判断。",
-      "注意边界：160 应该属于 M，170 属于 L。",
-      "输出格式是“数字cm：尺码”。"
+      "每次计算新的一轮之前，把和 s 设为 0。",
+      "range(1, n + 1) 依次产生 1 到 n。",
+      "在循环体里把 i 累加到 s 中，最后按格式输出。"
     ],
     "hints": [
-      "if 条件用 <，不是 <=；160 会进入 160<=h<170 这一档。"
+      "range 的终点不包含 n + 1，所以会包含 n。",
+      "1 到 100 的和是 5050，可以用来检查。"
     ],
     "grader": {
       "mode": "lines",
       "labels": [
-        "第1行：152cm：S",
-        "第2行：158cm：S",
-        "第3行：165cm：M",
-        "第4行：172cm：L",
-        "第5行：181cm：XL"
+        "第 1 组：1~20的和是：210",
+        "第 2 组：1~40的和是：820",
+        "第 3 组：1~60的和是：1830",
+        "第 4 组：1~80的和是：3240",
+        "第 5 组：1~100的和是：5050"
       ],
       "expected": [
-        "152cm：S",
-        "158cm：S",
-        "165cm：M",
-        "172cm：L",
-        "181cm：XL"
+        "1~20的和是：210",
+        "1~40的和是：820",
+        "1~60的和是：1830",
+        "1~80的和是：3240",
+        "1~100的和是：5050"
       ]
     },
     "pyodideOnly": true,
-    "expectedOutput": "152cm：S\n158cm：S\n165cm：M\n172cm：L\n181cm：XL",
-    "fileLabel": "python-17-中国尺码.py",
+    "expectedOutput": "1~20的和是：210\n1~40的和是：820\n1~60的和是：1830\n1~80的和是：3240\n1~100的和是：5050",
+    "fileLabel": "python-17-1~100的和.py",
     "files": [
       {
         "label": "下载 .py 素材（程序填空）",
-        "href": "assets/labs/python/python-17-中国尺码.py",
-        "filename": "python-17-中国尺码.py",
+        "href": "assets/labs/python/python-17-1~100的和.py",
+        "filename": "python-17-1~100的和.py",
         "primary": true
       },
       {
         "label": "下载参考答案 .py",
-        "href": "assets/labs/python/python-17-中国尺码-参考答案.py",
-        "filename": "python-17-中国尺码-参考答案.py"
+        "href": "assets/labs/python/python-17-1~100的和-参考答案.py",
+        "filename": "python-17-1~100的和-参考答案.py"
       }
     ],
-    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\nheights = [152, 158, 165, 172, 181]\nfor h in heights:\n    if ①:\n        ④\n    elif ②:\n        size = \"M\"\n    elif ③:\n        size = \"L\"\n    else:\n        size = ⑤\n    print(f\"{h}cm：{size}\")\n",
-    "answerCode": "heights = [152, 158, 165, 172, 181]\nfor h in heights:\n    if h < 160:\n        size = \"S\"\n    elif h < 170:\n        size = \"M\"\n    elif h < 180:\n        size = \"L\"\n    else:\n        size = \"XL\"\n    print(f\"{h}cm：{size}\")\n"
+    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\nlimits = [20, 40, 60, 80, 100]\nfor n in limits:\n    s = 0\n    for i in ①:\n        ②\n    print(\"1~%d的和是：%d\" % (n, s))\n",
+    "answerCode": "limits = [20, 40, 60, 80, 100]\nfor n in limits:\n    s = 0\n    for i in range(1, n + 1):\n        s += i\n    print(\"1~%d的和是：%d\" % (n, s))\n"
   },
   {
-    "id": "py-bike-fee",
+    "id": "py-everest",
     "no": "18",
     "kind": "python",
     "kindLabel": "Python 操作题",
     "module": "python",
-    "title": "共享单车计费",
-    "tagline": "前 30 分钟 1.5 元 · 程序填空",
-    "level": "进阶",
+    "title": "珠穆朗玛峰的高度",
+    "tagline": "纸张对折 · while 循环 · 程序填空",
+    "level": "基础",
     "minutes": 12,
     "points": 10,
-    "summary": "按“前 30 分钟 1.5 元，超过 30 分钟后每 30 分钟加 1 元（不足 30 分钟按 30 分钟算）”计算 5 个时长的费用。",
-    "scenario": "共享单车计费：骑行不超过 30 分钟收费 1.5 元；超过 30 分钟的部分，每满 30 分钟加收 1 元（不足 30 分钟按 30 分钟计）。请对 [20, 30, 50, 61, 90] 分钟逐行输出“<分钟>分钟：<费用>元”，费用保留 1 位小数。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
+    "summary": "一张 0.08 毫米厚的纸，对折一次厚度翻倍。求超过 5 个目标高度各要对折多少次。",
+    "scenario": "每次对折后，纸的厚度都变成原来的 2 倍。初始厚度是 0.08 毫米。targets 中是五个目标厚度（毫米）：10、1000、100000、1000000、8844430（珠穆朗玛峰的高度）。用 while 循环求至少对折多少次后，纸的厚度会超过目标，请补全程序并逐行输出“至少对折 次数 次”。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
     "checkpoints": [
-      "第1行：20分钟：1.5元",
-      "第2行：30分钟：1.5元",
-      "第3行：50分钟：2.5元",
-      "第4行：61分钟：3.5元",
-      "第5行：90分钟：3.5元"
+      "第 1 组：至少对折 7 次",
+      "第 2 组：至少对折 14 次",
+      "第 3 组：至少对折 21 次",
+      "第 4 组：至少对折 24 次",
+      "第 5 组：至少对折 27 次"
     ],
     "guide": [
-      "先判断是否超过 30 分钟。",
-      "超过部分按“不足 30 分钟算 30 分钟”向上取整，可写成 (m - 30 + 29) // 30。",
-      "最后用 :.1f 保留 1 位小数输出。"
+      "每算一个新的目标，都把纸的厚度 h 重置为 0.08，把次数 count 重置为 0。",
+      "只要 h 还没有超过 limit，就继续对折：次数加 1，厚度乘 2。",
+      "当 h 首次大于 limit 时结束循环，输出对折次数。"
     ],
     "hints": [
-      "50 分钟：超过 20 分钟，按 1 个 30 分钟计。",
-      "61 分钟：超过 31 分钟，按 2 个 30 分钟计。"
+      "while 的条件要包含“等于目标”的情况，因为题目要“超过”目标。",
+      "每对折一次，厚度只翻倍一次，所以 h = h * 2 只写在循环体里。"
     ],
     "grader": {
       "mode": "lines",
       "labels": [
-        "第1行：20分钟：1.5元",
-        "第2行：30分钟：1.5元",
-        "第3行：50分钟：2.5元",
-        "第4行：61分钟：3.5元",
-        "第5行：90分钟：3.5元"
+        "第 1 组：至少对折 7 次",
+        "第 2 组：至少对折 14 次",
+        "第 3 组：至少对折 21 次",
+        "第 4 组：至少对折 24 次",
+        "第 5 组：至少对折 27 次"
       ],
       "expected": [
-        "20分钟：1.5元",
-        "30分钟：1.5元",
-        "50分钟：2.5元",
-        "61分钟：3.5元",
-        "90分钟：3.5元"
+        "至少对折 7 次",
+        "至少对折 14 次",
+        "至少对折 21 次",
+        "至少对折 24 次",
+        "至少对折 27 次"
       ]
     },
     "pyodideOnly": true,
-    "expectedOutput": "20分钟：1.5元\n30分钟：1.5元\n50分钟：2.5元\n61分钟：3.5元\n90分钟：3.5元",
-    "fileLabel": "python-18-共享单车计费.py",
+    "expectedOutput": "至少对折 7 次\n至少对折 14 次\n至少对折 21 次\n至少对折 24 次\n至少对折 27 次",
+    "fileLabel": "python-18-珠穆朗玛峰的高度.py",
     "files": [
       {
         "label": "下载 .py 素材（程序填空）",
-        "href": "assets/labs/python/python-18-共享单车计费.py",
-        "filename": "python-18-共享单车计费.py",
+        "href": "assets/labs/python/python-18-珠穆朗玛峰的高度.py",
+        "filename": "python-18-珠穆朗玛峰的高度.py",
         "primary": true
       },
       {
         "label": "下载参考答案 .py",
-        "href": "assets/labs/python/python-18-共享单车计费-参考答案.py",
-        "filename": "python-18-共享单车计费-参考答案.py"
+        "href": "assets/labs/python/python-18-珠穆朗玛峰的高度-参考答案.py",
+        "filename": "python-18-珠穆朗玛峰的高度-参考答案.py"
       }
     ],
-    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\nminutes = [20, 30, 50, 61, 90]\nfor m in minutes:\n    if ①:\n        ②    else:\n        extra = ③\n        ④\n    print(f\"{m}分钟：{fee:.1f}元\")\n",
-    "answerCode": "minutes = [20, 30, 50, 61, 90]\nfor m in minutes:\n    if m <= 30:\n        fee = 1.5\n    else:\n        extra = (m - 30 + 29) // 30\n        fee = 1.5 + extra\n    print(f\"{m}分钟：{fee:.1f}元\")\n"
+    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\ntargets = [10, 1000, 100000, 1000000, 8844430]\nfor limit in targets:\n    h = 0.08\n    count = 0\n    ①\n        ②\n        ③\n    print(\"至少对折\", count, \"次\")\n",
+    "answerCode": "targets = [10, 1000, 100000, 1000000, 8844430]\nfor limit in targets:\n    h = 0.08\n    count = 0\n    while h <= limit:\n        count = count + 1\n        h = h * 2\n    print(\"至少对折\", count, \"次\")\n"
   },
   {
-    "id": "py-reverse-num",
+    "id": "py-perfect",
     "no": "19",
     "kind": "python",
     "kindLabel": "Python 操作题",
     "module": "python",
-    "title": "反序输出",
-    "tagline": "把正整数的各位倒过来 · 程序填空",
+    "title": "完全数判断",
+    "tagline": "真因子求和 · 双重循环 · 程序填空",
     "level": "基础",
-    "minutes": 10,
+    "minutes": 12,
     "points": 10,
-    "summary": "把列表中的每个正整数反序输出（去掉前导 0）。",
-    "scenario": "对正整数列表 [123, 100, 5678, 20, 7] 依次输出反序后的数。例如 123 反序变成 321，100 反序后是 1。请按“123→321”的格式输出。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
+    "summary": "判断 6、12、28、496、9 这 5 个正整数哪些是完全数。",
+    "scenario": "如果一个正整数等于它所有真因子（不含自身）的和，它就是完全数。例如 6 = 1+2+3。nums 中有 6、12、28、496、9，请补全程序，是完全数输出 Yes!，否则输出 No!。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
     "checkpoints": [
-      "第1行：123→321",
-      "第2行：100→1",
-      "第3行：5678→8765",
-      "第4行：20→2",
-      "第5行：7→7"
+      "第 1 组：Yes!",
+      "第 2 组：No!",
+      "第 3 组：Yes!",
+      "第 4 组：Yes!",
+      "第 5 组：No!"
     ],
     "guide": [
-      "将整数转成字符串，用切片 [::-1] 反转。",
-      "用 int() 转回整数，可以去掉前导 0。",
-      "对列表中的每个数按格式输出。"
+      "对每个 x，把它的真因子和 s 记为 0。",
+      "j 从 1 到 x−1，若 x % j == 0，就说明 j 是因子，把 j 加到 s。",
+      "最后比较 x 和 s，相等输出 Yes!，否则输出 No!。"
     ],
     "hints": [
-      "str(100)[::-1] 得到 \"001\"，int(\"001\") 才是 1。",
-      "不要把数字运算写成倒序，字符切片最简单。"
+      "真因子不包含 x 自己，所以 range 的终点是 x，不是 x+1。",
+      "1 也是所有正整数的因子。"
     ],
     "grader": {
       "mode": "lines",
       "labels": [
-        "第1行：123→321",
-        "第2行：100→1",
-        "第3行：5678→8765",
-        "第4行：20→2",
-        "第5行：7→7"
+        "第 1 组：Yes!",
+        "第 2 组：No!",
+        "第 3 组：Yes!",
+        "第 4 组：Yes!",
+        "第 5 组：No!"
       ],
       "expected": [
-        "123→321",
-        "100→1",
-        "5678→8765",
-        "20→2",
-        "7→7"
+        "Yes!",
+        "No!",
+        "Yes!",
+        "Yes!",
+        "No!"
       ]
     },
     "pyodideOnly": true,
-    "expectedOutput": "123→321\n100→1\n5678→8765\n20→2\n7→7",
-    "fileLabel": "python-19-反序输出.py",
+    "expectedOutput": "Yes!\nNo!\nYes!\nYes!\nNo!",
+    "fileLabel": "python-19-完全数判断.py",
     "files": [
       {
         "label": "下载 .py 素材（程序填空）",
-        "href": "assets/labs/python/python-19-反序输出.py",
-        "filename": "python-19-反序输出.py",
+        "href": "assets/labs/python/python-19-完全数判断.py",
+        "filename": "python-19-完全数判断.py",
         "primary": true
       },
       {
         "label": "下载参考答案 .py",
-        "href": "assets/labs/python/python-19-反序输出-参考答案.py",
-        "filename": "python-19-反序输出-参考答案.py"
+        "href": "assets/labs/python/python-19-完全数判断-参考答案.py",
+        "filename": "python-19-完全数判断-参考答案.py"
       }
     ],
-    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\nnums = [123, 100, 5678, 20, 7]\nfor n in nums:\n    rev = ①\n    ②\n",
-    "answerCode": "nums = [123, 100, 5678, 20, 7]\nfor n in nums:\n    rev = int(str(n)[::-1])\n    print(f\"{n}→{rev}\")\n"
+    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\nnums = [6, 12, 28, 496, 9]\nfor x in nums:\n    s = 0\n    for j in ①:\n        if ②:\n            ③\n    if ④:\n        print(\"Yes!\")\n    else:\n        print(\"No!\")\n",
+    "answerCode": "nums = [6, 12, 28, 496, 9]\nfor x in nums:\n    s = 0\n    for j in range(1, x):\n        if x % j == 0:\n            s += j\n    if x == s:\n        print(\"Yes!\")\n    else:\n        print(\"No!\")\n"
   },
   {
-    "id": "py-bacteria",
+    "id": "py-fib",
     "no": "20",
     "kind": "python",
     "kindLabel": "Python 操作题",
     "module": "python",
-    "title": "细菌增长",
-    "tagline": "每小时翻倍 · 程序填空",
-    "level": "基础",
-    "minutes": 10,
+    "title": "迭代法求斐波那契数列",
+    "tagline": "前两项相加 · 迭代更新 · 程序填空",
+    "level": "进阶",
+    "minutes": 12,
     "points": 10,
-    "summary": "初始有 100 个细菌，每小时翻一倍，输出 0～4 小时后的数量。",
-    "scenario": "某培养皿中有 100 个细菌，每小时数量翻一倍。请输出 0、1、2、3、4 小时后细菌的数量，每行格式为“<小时>小时后：<数量>”。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
+    "summary": "用迭代法求斐波那契数列第 n 项，分别计算 n=1、2、3、5、8。",
+    "scenario": "斐波那契数列的第 1、2 项都是 1，从第 3 项起每一项都等于前两项之和。nums 中是 1、2、3、5、8，请补全程序，逐行输出“第 n 个数是 值”。\n\n本题是程序填空题：程序主体已经给出，请把代码中的序号（①②③……）替换成正确的 Python 代码，不要改动原有结构，填完后删除序号并运行。",
     "checkpoints": [
-      "第1行：0小时后：100",
-      "第2行：1小时后：200",
-      "第3行：2小时后：400",
-      "第4行：3小时后：800",
-      "第5行：4小时后：1600"
+      "第 1 组：第 1 个数是 1",
+      "第 2 组：第 2 个数是 1",
+      "第 3 组：第 3 个数是 2",
+      "第 4 组：第 5 个数是 5",
+      "第 5 组：第 8 个数是 21"
     ],
     "guide": [
-      "用 count 保存当前数量，初始为 100。",
-      "用 range(5) 依次得到 0～4 小时；每输出一行后数量乘 2。",
-      "注意是先输出，再翻倍。"
+      "前两项都是 1，把 f1、f2 都设为 1。",
+      "从第 3 项一直算到第 n 项，所以 range 从 3 开始，终点是 n + 1。",
+      "每一步把原来的 f2 变成新的 f1，把 f1 + f2 变成新的 f2。"
     ],
     "hints": [
-      "每小时翻一倍就是乘以 2。",
-      "0 小时后是 100，1 小时后是 200。"
+      "用 a, b = b, a + b 这样的写法，可以不用临时变量完成更新。",
+      "n=1、2 时循环不执行，结果都是 1。"
     ],
     "grader": {
       "mode": "lines",
       "labels": [
-        "第1行：0小时后：100",
-        "第2行：1小时后：200",
-        "第3行：2小时后：400",
-        "第4行：3小时后：800",
-        "第5行：4小时后：1600"
+        "第 1 组：第 1 个数是 1",
+        "第 2 组：第 2 个数是 1",
+        "第 3 组：第 3 个数是 2",
+        "第 4 组：第 5 个数是 5",
+        "第 5 组：第 8 个数是 21"
       ],
       "expected": [
-        "0小时后：100",
-        "1小时后：200",
-        "2小时后：400",
-        "3小时后：800",
-        "4小时后：1600"
+        "第 1 个数是 1",
+        "第 2 个数是 1",
+        "第 3 个数是 2",
+        "第 5 个数是 5",
+        "第 8 个数是 21"
       ]
     },
     "pyodideOnly": true,
-    "expectedOutput": "0小时后：100\n1小时后：200\n2小时后：400\n3小时后：800\n4小时后：1600",
-    "fileLabel": "python-20-细菌增长.py",
+    "expectedOutput": "第 1 个数是 1\n第 2 个数是 1\n第 3 个数是 2\n第 5 个数是 5\n第 8 个数是 21",
+    "fileLabel": "python-20-迭代法求斐波那契数列.py",
     "files": [
       {
         "label": "下载 .py 素材（程序填空）",
-        "href": "assets/labs/python/python-20-细菌增长.py",
-        "filename": "python-20-细菌增长.py",
+        "href": "assets/labs/python/python-20-迭代法求斐波那契数列.py",
+        "filename": "python-20-迭代法求斐波那契数列.py",
         "primary": true
       },
       {
         "label": "下载参考答案 .py",
-        "href": "assets/labs/python/python-20-细菌增长-参考答案.py",
-        "filename": "python-20-细菌增长-参考答案.py"
+        "href": "assets/labs/python/python-20-迭代法求斐波那契数列-参考答案.py",
+        "filename": "python-20-迭代法求斐波那契数列-参考答案.py"
       }
     ],
-    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\ncount = 100\nfor h in ①:\n    print(f\"{h}小时后：{count}\")\n    ②\n",
-    "answerCode": "count = 100\nfor h in range(5):\n    print(f\"{h}小时后：{count}\")\n    count *= 2\n"
+    "starterCode": "# 程序填空：把代码中的序号（①②③……）换成正确的 Python 代码，并删除序号。\nnums = ①\nfor n in nums:\n    f1 = f2 = 1\n    for i in ②:\n        ③\n    print(\"第\", n, \"个数是\", f2)\n",
+    "answerCode": "nums = [1, 2, 3, 5, 8]\nfor n in nums:\n    f1 = f2 = 1\n    for i in range(3, n + 1):\n        f1, f2 = f2, f1 + f2\n    print(\"第\", n, \"个数是\", f2)\n"
   },
   {
     "id": "excel-reading",
